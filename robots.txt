@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tehygh-hue.github.io/pipedream-to-n8n/sitemap.xml

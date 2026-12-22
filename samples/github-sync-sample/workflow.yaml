@@ -1,0 +1,14 @@
+schema: workflow/2022.04
+name: Daily GitHub Digest
+steps:
+  - namespace: fetch_issues
+    uses: "./fetch_issues/entry.js"
+    props:
+      repo: "acme/widgets"
+  - namespace: post_digest
+    uses: slack-send-message@1.0.0
+    props:
+      channel: "#github-digest"
+      slack:
+        authProvisionId: apn_github_digest
+      text: "{{steps.fetch_issues.$return_value.summary}}"

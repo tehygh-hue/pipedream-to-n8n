@@ -1,0 +1,44 @@
+{
+  "name": "Inbound Lead Enricher",
+  "description": "Receives a lead via HTTP, normalizes the email and enriches the company domain.",
+  "inactive": false,
+  "settings": {},
+  "triggers": [
+    {
+      "type": "http",
+      "disabled": false,
+      "props": {
+        "method": "POST",
+        "path": "inbound-lead",
+        "api_key": "<redacted>"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "namespace": "normalize_lead",
+      "name": "Normalize Lead",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const lead = steps.trigger.event.body || {};\n    const email = String(lead.email || \"\").trim().toLowerCase();\n    if (!email) {\n      return $.flow.exit(\"missing email\");\n    }\n    $.export(\"normalizedEmail\", email);\n    return { email, name: lead.name || null };\n  },\n});\n"
+      }
+    },
+    {
+      "namespace": "enrich_company",
+      "name": "Enrich Company",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {
+        "source": "pipedream-migration"
+      },
+      "uses": {
+        "registry": false,
+        "code": "import { axios } from \"@pipedream/platform\";\n\nexport default defineComponent({\n  props: { source: { type: \"string\" } },\n  async run({ steps, $ }) {\n    const email = steps.normalize_lead.normalizedEmail;\n    const domain = email.split(\"@\")[1];\n    const res = await axios($, {\n      method: \"GET\",\n      url: `https://api.example.com/company/${domain}`,\n      headers: { Accept: \"application/json\" },\n    });\n    return { domain, company: res && res.name ? res.name : null, source: this.source };\n  },\n});\n"
+      }
+    }
+  ],
+  "deployments": {}
+}

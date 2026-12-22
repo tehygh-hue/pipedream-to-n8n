@@ -1,0 +1,135 @@
+{
+  "name": "Daily Digest Builder",
+  "description": "Runs every weekday at 09:00 Seoul time, builds a digest if there are items, and posts it to Slack.",
+  "inactive": false,
+  "settings": {},
+  "triggers": [
+    {
+      "type": "timer",
+      "disabled": false,
+      "props": {
+        "cron": "0 9 * * 1-5",
+        "timezone": "Asia/Seoul"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "namespace": "fetch_digest",
+      "name": "Fetch Digest",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const items = [{ title: \"Order backlog\" }, { title: \"Refund queue\" }];\n    return { items, fetchedAt: new Date().toISOString() };\n  },\n});\n"
+      }
+    },
+    {
+      "namespace": "important_only",
+      "name": "Has Items?",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {
+        "_controlFlow": {
+          "type": "ifelse",
+          "ifelse": {
+            "ifElses": [
+              {
+                "n": "has_items",
+                "rules": {
+                  "t": "AND",
+                  "r": [
+                    {
+                      "left": "{{steps.fetch_digest.$return_value.items.length}}",
+                      "op": "GT",
+                      "right": "0"
+                    }
+                  ]
+                },
+                "route": {
+                  "pipeline": {
+                    "deploymentId": "dep_has_items"
+                  }
+                }
+              }
+            ],
+            "_else": {
+              "route": {
+                "pipeline": {
+                  "deploymentId": "dep_empty"
+                }
+              }
+            }
+          }
+        }
+      },
+      "uses": {
+        "registry": false,
+        "code": "// control-flow placeholder code (not user code)\n"
+      }
+    },
+    {
+      "namespace": "send_summary",
+      "name": "Send Summary",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const items = steps.fetch_digest.$return_value.items || [];\n    const subject = steps.build_message.$return_value.subject || \"no digest\";\n    return { count: items.length, subject };\n  },\n});\n"
+      }
+    }
+  ],
+  "deployments": {
+    "dep_has_items": {
+      "steps": [
+        {
+          "namespace": "build_message",
+          "name": "Build Message",
+          "lang": "nodejs20.x",
+          "disabled": false,
+          "props": {},
+          "uses": {
+            "registry": false,
+            "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const items = steps.fetch_digest.$return_value.items || [];\n    const subject = `Daily digest (${items.length})`;\n    $.export(\"subject\", subject);\n    return { subject, message: items.map((i) => i.title).join(\", \") };\n  },\n});\n"
+          }
+        },
+        {
+          "namespace": "post_slack",
+          "name": "Post Digest to Slack",
+          "lang": "nodejs20.x",
+          "disabled": false,
+          "props": {
+            "slack": {
+              "authProvisionId": "apn_slack_demo"
+            },
+            "channel": "#ops",
+            "text": "{{steps.build_message.$return_value.message}}"
+          },
+          "uses": {
+            "registry": true,
+            "key": "slack-send-message",
+            "version": "1.0.0"
+          },
+          "component_key": "slack-send-message"
+        }
+      ]
+    },
+    "dep_empty": {
+      "steps": [
+        {
+          "namespace": "skip_note",
+          "name": "Nothing To Send",
+          "lang": "nodejs20.x",
+          "disabled": false,
+          "props": {},
+          "uses": {
+            "registry": false,
+            "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    return { skipped: true };\n  },\n});\n"
+          }
+        }
+      ]
+    }
+  }
+}

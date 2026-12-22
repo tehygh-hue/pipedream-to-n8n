@@ -1,0 +1,904 @@
+{
+  "generated_at": "2026-12-22T08:53:42.451761+00:00",
+  "total": 179,
+  "passed": 179,
+  "failed": 0,
+  "failures": [],
+  "results": [
+    {
+      "name": "node engine smoke: 101 checks, 0 failed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: zip roundtrip paths",
+      "ok": true,
+      "detail": "[\"a/hello.txt\",\"b.json\"]"
+    },
+    {
+      "name": "node: zip roundtrip content",
+      "ok": true,
+      "detail": "hello pipedream"
+    },
+    {
+      "name": "node: http-code.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: http-code.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: analyze has signal",
+      "ok": true,
+      "detail": "yellow"
+    },
+    {
+      "name": "node: http-code.json: Normalize Lead user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: Normalize Lead user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: Enrich Company user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code.json: Enrich Company user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code: Webhook node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: http-code: axios shim present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: schedule-filter.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: analyze has signal",
+      "ok": true,
+      "detail": "green"
+    },
+    {
+      "name": "node: schedule-filter.json: Fetch Digest user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Fetch Digest user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Build Message user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Build Message user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Nothing To Send user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Nothing To Send user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Send Summary user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter.json: Send Summary user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter: scheduleTrigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter: If node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter: Slack mapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter: If has 2 outputs",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: schedule-filter: cron preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: webhook-slack.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: analyze has signal",
+      "ok": true,
+      "detail": "green"
+    },
+    {
+      "name": "node: webhook-slack.json: Format Alert user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: Format Alert user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: Acknowledge Caller user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack.json: Acknowledge Caller user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack: responseMode responseNode",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack: respondToWebhook node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: webhook-slack: slack template converted",
+      "ok": true,
+      "detail": "={{ $('Format Alert').first().json.$return_value.text }}"
+    },
+    {
+      "name": "node: datastore-actions.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: datastore-actions.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: analyze has signal",
+      "ok": true,
+      "detail": "red"
+    },
+    {
+      "name": "node: datastore-actions.json: Load Cursor from Data Store user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: Load Cursor from Data Store user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: Read Report File user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: Read Report File user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: Log Unknown State user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore-actions.json: Log Unknown State user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: switch node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: airtable mapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: delay → wait",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: unknown action placeholder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: Data Store finding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: datastore: File Store finding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python-warning.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: python-warning.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python-warning.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python-warning.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python-warning.json: analyze has signal",
+      "ok": true,
+      "detail": "red"
+    },
+    {
+      "name": "node: python-warning.json: Classify with OpenAI (npm) user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python-warning.json: Classify with OpenAI (npm) user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python: python placeholder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python: npm finding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python: env finding",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: python: disabled step skipped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger.json: parsed as 1 workflow",
+      "ok": true,
+      "detail": "got 1"
+    },
+    {
+      "name": "node: source-trigger.json: n8n JSON valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger.json: has trigger node",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger.json: analyze has rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger.json: analyze has signal",
+      "ok": true,
+      "detail": "yellow"
+    },
+    {
+      "name": "node: source-trigger.json: Format Row user body has no bare $.",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger.json: Format Row user body has no process.env",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger: Google Sheets Trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: source-trigger: Gmail mapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: project: 6 workflows",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "node: project: 1 skipped manifest entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: project: manifest warning attached",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: free kit: 1 n8n json",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: free kit: has CHECKLIST/REPORT/import script",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit: 6 n8n json",
+      "ok": true,
+      "detail": "6"
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/order-sync-data-store.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/inbound-lead-enricher.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/legacy-hook-python-npm.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/daily-digest-builder.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/new-sheet-row-gmail.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit n8n/proj-demo2500/slack-alert-relay.json valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: full kit zip contains 6 workflows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: unlock: accepts PD2N8N-FULL-2026",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: unlock: rejects wrong code",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: yaml: parsed workflow",
+      "ok": true,
+      "detail": "1"
+    },
+    {
+      "name": "node: yaml: name",
+      "ok": true,
+      "detail": "Daily GitHub Digest"
+    },
+    {
+      "name": "node: yaml: converted valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: yaml: has placeholder manual trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: yaml: code from entry.js shimmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "node: yaml: slack mapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: title mentions Pipedream → n8n",
+      "ok": true,
+      "detail": "Pipedream → n8n Migration Kit — free in-browser analyzer & converter"
+    },
+    {
+      "name": "page: non-affiliation disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: privacy badge 100% client-side",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: data/file store mention in FAQ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: n8n cloud link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: gumroad store link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: zero external requests on load",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "zip upload: 6 workflow cards",
+      "ok": true,
+      "detail": "cards=6"
+    },
+    {
+      "name": "zip upload: summary counts (6, 2 green, 2 yellow, 2 red)",
+      "ok": true,
+      "detail": "['6', '2', '2', '2', '2', '6', '3']"
+    },
+    {
+      "name": "report: Data Store gap warning shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: File Store gap warning shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: Python step warning shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: npm warning shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: secrets checklist count shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping preview table present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: manifest skipped entry noted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Webhook",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Schedule Trigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions If",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Switch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Respond to Webhook",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Wait",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Slack — Send Message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions Airtable — Create Record",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "report: mapping mentions HTTP Request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free gating: 5 workflows locked",
+      "ok": true,
+      "detail": "locked=5"
+    },
+    {
+      "name": "free kit: filename ends -free.zip",
+      "ok": true,
+      "detail": "proj-demo2500-n8n-kit-free.zip"
+    },
+    {
+      "name": "free kit: exactly 1 n8n workflow JSON",
+      "ok": true,
+      "detail": "['n8n/proj-demo2500/order-sync-data-store.json']"
+    },
+    {
+      "name": "free kit: CHECKLIST.md, REPORT.md, import scripts",
+      "ok": true,
+      "detail": "['n8n/proj-demo2500/order-sync-data-store.json', 'CHECKLIST.md', 'REPORT.md', 'import-to-n8n.mjs', 'import-to-n8n.sh', 'README.txt']"
+    },
+    {
+      "name": "free kit: n8n JSON passes strict validator",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: CHECKLIST has Data Store section + deadline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: CHECKLIST mentions zip export deadline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: CHECKLIST lists all 6 workflows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: CHECKLIST carries manifest warning text",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: REPORT has findings and mapping preview",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "free kit: import script uses n8n public API + env vars",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unlock: wrong code rejected (still 5 locked)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "unlock: correct code unlocks batch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: 6 n8n workflow JSONs",
+      "ok": true,
+      "detail": "['n8n/proj-demo2500/daily-digest-builder.json', 'n8n/proj-demo2500/inbound-lead-enricher.json', 'n8n/proj-demo2500/legacy-hook-python-npm.json', 'n8n/proj-demo2500/new-sheet-row-gmail.json', 'n8n/proj-demo2500/order-sync-data-store.json', 'n8n/proj-demo2500/slack-alert-relay.json']"
+    },
+    {
+      "name": "full kit: daily-digest-builder.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: inbound-lead-enricher.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: legacy-hook-python-npm.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: new-sheet-row-gmail.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: order-sync-data-store.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: slack-alert-relay.json valid n8n schema",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: schedule workflow has Schedule Trigger + If + 2 outputs + Slack",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: webhook-slack has responseNode mode + Respond to Webhook",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: datastore workflow has Switch + Wait + Airtable + placeholder HTTP Request",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: python workflow keeps placeholder code with original source",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: CHECKLIST does not say 'only workflow #1'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "full kit: CHECKLIST has original python code preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine direct: http-code.json valid (3 nodes, signal yellow)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: schedule-filter.json valid (7 nodes, signal green)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: webhook-slack.json valid (5 nodes, signal green)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: datastore-actions.json valid (8 nodes, signal red)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: python-warning.json valid (4 nodes, signal red)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: source-trigger.json valid (3 nodes, signal yellow)",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "engine direct: http-code axios shim",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine direct: datastore has switch",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "engine direct: source-trigger maps googleSheetsTrigger",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "code shim: runs in page, normalizes email",
+      "ok": true,
+      "detail": "{'okResult': [{'json': {'normalizedEmail': 'foo@example.com', '$return_value': {'email': 'foo@example.com', 'name': 'Foo'}}}], 'exitResult': []}"
+    },
+    {
+      "name": "code shim: $return_value preserved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "code shim: $.flow.exit returns no items",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "browser zip roundtrip (writeZip → readZip)",
+      "ok": true,
+      "detail": "[['x/hello.txt', 'hello browser'], ['y.json', '{\"a\":1}']]"
+    },
+    {
+      "name": "single JSON upload: 1 workflow card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "single JSON upload: shows Inbound Lead Enricher",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paste JSON: analyzed Daily Digest Builder",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "paste JSON: has no trigger warning absent (timer present)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "github-sync zip: workflow parsed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "github-sync zip: YAML source note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "github-sync zip: code from entry.js shimmed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "github-sync zip: Slack action mapped",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "github-sync zip: placeholder trigger warning",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline: embedded demo works with network offline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline: demo shows Data Store gap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no page JS errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

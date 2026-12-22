@@ -1,0 +1,65 @@
+{
+  "schema": "project-export/2026.01",
+  "workflow_schema": "workflow.json/2026.01",
+  "project_hashid": "proj_demo2500",
+  "exported_at": "2026-12-22T08:30:00Z",
+  "truncated": false,
+  "truncated_reason": null,
+  "limits": { "workflows": 500, "bytes": 268435456 },
+  "workflows": [
+    {
+      "hashid": "p_http01",
+      "name": "Inbound Lead Enricher",
+      "path": "http-code.json",
+      "status": "exported",
+      "warnings": [
+        "step normalize_lead: secret prop api_key was omitted from the export and must be re-entered after import"
+      ]
+    },
+    {
+      "hashid": "p_sched02",
+      "name": "Daily Digest Builder",
+      "path": "schedule-filter.json",
+      "status": "exported",
+      "warnings": []
+    },
+    {
+      "hashid": "p_slack03",
+      "name": "Slack Alert Relay",
+      "path": "webhook-slack.json",
+      "status": "exported",
+      "warnings": []
+    },
+    {
+      "hashid": "p_store04",
+      "name": "Order Sync (Data Store)",
+      "path": "datastore-actions.json",
+      "status": "exported",
+      "warnings": [
+        "step load_cursor: system-managed prop data_store was omitted from the export and must be re-created after import"
+      ]
+    },
+    {
+      "hashid": "p_py05",
+      "name": "Legacy Hook (Python + npm)",
+      "path": "python-warning.json",
+      "status": "exported",
+      "warnings": [
+        "step transform_legacy: secret prop api_key was omitted from the export and must be re-entered after import",
+        "step call_llm: connected account apn_openai_demo (openai) must be reconnected after import"
+      ]
+    },
+    {
+      "hashid": "p_src06",
+      "name": "New Sheet Row → Gmail",
+      "path": "source-trigger.json",
+      "status": "exported",
+      "warnings": []
+    },
+    {
+      "hashid": "p_draft07",
+      "name": "Untitled draft workflow",
+      "status": "skipped_never_deployed"
+    }
+  ]
+}

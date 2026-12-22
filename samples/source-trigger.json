@@ -1,0 +1,51 @@
+{
+  "name": "New Sheet Row → Gmail",
+  "description": "Google Sheets new-row source trigger, a Code step and a Gmail send action.",
+  "inactive": false,
+  "settings": {},
+  "triggers": [
+    {
+      "type": "source",
+      "disabled": false,
+      "props": {
+        "component_key": "google_sheets-new-row",
+        "spreadsheetId": "sheet_DEMO",
+        "sheetName": "Leads"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "namespace": "format_row",
+      "name": "Format Row",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const row = steps.trigger.event || {};\n    const summary = `New lead: ${row.Name || \"unknown\"} <${row.Email || \"no-email\"}>`;\n    $.export(\"summary\", summary);\n    return { summary };\n  },\n});\n"
+      }
+    },
+    {
+      "namespace": "send_email",
+      "name": "Email Sales",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {
+        "gmail": {
+          "authProvisionId": "apn_gmail_demo"
+        },
+        "to": "sales@example.com",
+        "subject": "New lead from Google Sheets",
+        "body": "{{steps.format_row.$return_value.summary}}"
+      },
+      "uses": {
+        "registry": true,
+        "key": "gmail-send-email",
+        "version": "0.0.4"
+      },
+      "component_key": "gmail-send-email"
+    }
+  ],
+  "deployments": {}
+}

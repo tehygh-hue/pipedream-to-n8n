@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipedream → n8n Migration Kit — free in-browser analyzer &amp; converter</title>
+<meta name="description" content="Free, 100% in-browser Pipedream Workflows to n8n migration kit. Drop your project_export ZIP or workflow JSON: get a traffic-light diagnosis report, Data Store / File Store gap warnings, secrets checklist, and n8n workflow JSON. Nothing is uploaded.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Pipedream → n8n Migration Kit (free, browser-only)">
+<meta property="og:description" content="Analyze a Pipedream Workflows export ZIP in your browser: difficulty report, secrets/OAuth checklist, Data Store &amp; File Store gap warnings, and n8n JSON conversion.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M16 40V24h9.5c5 0 8 2.6 8 7s-3 7-8 7H22v2zm6-8h3c2 0 3-.9 3-2.5S27 27 25 27h-3z' fill='%23f472b6'/%3E%3Cpath d='M40 24v16h9' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" aria-label="Pipedream to n8n Migration Kit home">
+      <span class="brand-mark" aria-hidden="true">⇄</span>
+      <span class="brand-text">Pipedream <span class="arrow">→</span> n8n <span class="brand-sub">Migration Kit</span></span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#tool">Analyzer</a>
+      <a href="#pricing">Full batch</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Pipedream Workflows shuts down — export &amp; data deletion by 2027-04-30</p>
+      <h1>Turn your Pipedream export into <span class="hl">n8n workflows</span> — free, inside your browser.</h1>
+      <p class="lede">Drop a <code>project_export-*.zip</code>, a GitHub Sync ZIP, or a single workflow JSON. You get a traffic-light migration report, the secrets/OAuth checklist, and n8n-ready JSON. <strong>Your files never leave this device</strong> — there is no server, no upload, no tracking, and no network call after the page loads.</p>
+      <ul class="badges" aria-label="Privacy and capabilities">
+        <li>🔒 100% client-side — zero upload</li>
+        <li>✈️ Works offline</li>
+        <li>🪪 Secrets auto-masked (<code>&lt;redacted&gt;</code>)</li>
+        <li>🧩 Data Store &amp; File Store gap warnings</li>
+      </ul>
+      <p class="disclaimer-line">Independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    </div>
+  </section>
+
+  <section id="tool" class="wrap tool" aria-labelledby="tool-heading">
+    <h2 id="tool-heading" class="sr-only">Analyze and convert</h2>
+
+    <div class="grid">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <h3>1. Add your Pipedream export</h3>
+          <button type="button" id="demo-btn" class="ghost-btn">Try a sample project</button>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop files here or press Enter to choose files">
+          <input type="file" id="file-input" class="sr-only" multiple accept=".zip,.json,.yaml,.yml,.js,.txt">
+          <div class="dz-icon" aria-hidden="true">⬆</div>
+          <p class="dz-title">Drag &amp; drop <code>project_export-*.zip</code> or workflow JSON</p>
+          <p class="dz-sub">Also accepts: GitHub Sync repo ZIP (<code>workflow.yaml</code> + <code>entry.js</code>), or several JSON files at once. Files are parsed on this device only.</p>
+          <button type="button" id="browse-btn" class="primary-btn small">Choose files</button>
+        </div>
+
+        <details class="paste-box">
+          <summary>Or paste a single workflow JSON (e.g. fetched from the Pipedream REST API)</summary>
+          <label for="paste-json" class="sr-only">Paste workflow JSON</label>
+          <textarea id="paste-json" rows="8" spellcheck="false" placeholder='{"name": "My workflow", "triggers": [...], "steps": [...]}'></textarea>
+          <button type="button" id="paste-btn" class="primary-btn small">Analyze pasted JSON</button>
+          <p class="hint">Never paste API keys or tokens here. The converter never asks for credentials — it only reads the workflow structure.</p>
+        </details>
+
+        <div id="file-list" class="file-list" aria-live="polite"></div>
+        <div id="error-box" class="error-box" role="alert" hidden></div>
+      </div>
+
+      <aside class="panel side-panel" aria-label="What the free report shows">
+        <h3>What the free report shows</h3>
+        <ul class="check-list">
+          <li><strong>Traffic-light difficulty</strong> and a manual-effort estimate per workflow</li>
+          <li><strong>Step-by-step mapping preview</strong> (trigger → n8n node, action → native or TODO)</li>
+          <li><strong>Secrets &amp; OAuth checklist</strong> from <code>manifest.json</code> warnings, <code>&lt;redacted&gt;</code> props and connected accounts</li>
+          <li><strong>Dependency warnings</strong>: npm imports, Python / Go / Bash steps n8n Cloud can't run as-is</li>
+          <li><strong>Data Store &amp; File Store gap warnings</strong> — the export never contains that data (deleted 2027-04-30)</li>
+          <li><strong>Free conversion of 1 workflow</strong>: n8n JSON with Pipedream code shims, plus <code>CHECKLIST.md</code></li>
+        </ul>
+        <p class="fineprint">No account, no email, no cookies. Reload to clear everything.</p>
+      </aside>
+    </div>
+
+    <div id="results" class="results" hidden></div>
+  </section>
+
+  <section id="pricing" class="wrap pricing" aria-labelledby="pricing-heading">
+    <h2 id="pricing-heading">Free to diagnose. <span class="hl">$9 / $19</span> to convert the whole project.</h2>
+    <div class="price-grid">
+      <article class="price-card">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul>
+          <li>Full diagnosis report for every workflow</li>
+          <li>Mapping preview &amp; secrets/OAuth checklist</li>
+          <li>Data Store / File Store gap warnings</li>
+          <li>n8n JSON for <strong>1 workflow</strong></li>
+          <li><code>CHECKLIST.md</code> + <code>REPORT.md</code></li>
+        </ul>
+      </article>
+      <article class="price-card featured">
+        <h3>Full Batch Converter</h3>
+        <p class="price">$9 <span>1–10 workflows</span></p>
+        <p class="price-sub">$19 · 11–50 workflows &nbsp;|&nbsp; 51+ · $1/workflow</p>
+        <ul>
+          <li>Every workflow converted to n8n JSON</li>
+          <li>Project kit ZIP: <code>n8n/</code> JSONs, <code>CHECKLIST.md</code>, <code>REPORT.md</code></li>
+          <li><code>import-to-n8n.mjs</code> + <code>import-to-n8n.sh</code> bulk import script</li>
+          <li>Same 100% in-browser processing — nothing uploaded</li>
+        </ul>
+        <a class="primary-btn" href="https://tehygh2.gumroad.com" target="_blank" rel="noopener">Get it on Gumroad →</a>
+        <p class="fineprint">The Full Batch Converter listing is being published on our Gumroad store. Once listed, your purchase receipt contains the unlock code for this page.</p>
+      </article>
+      <article class="price-card">
+        <h3>Hosting on n8n Cloud</h3>
+        <p class="price">14-day free trial</p>
+        <ul>
+          <li>No server to run — n8n Cloud hosts your imported workflows</li>
+          <li>Or self-host n8n (free, fair-code) with Docker</li>
+          <li>Import the generated JSON via the editor or the API script</li>
+        </ul>
+        <a class="ghost-btn" href="https://n8n.io/cloud/" target="_blank" rel="noopener">See n8n Cloud →</a>
+        <p class="fineprint">We may earn a commission if you subscribe through our partner link once approved; the link above is the plain n8n page today.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Questions people ask before migrating</h2>
+    <details>
+      <summary>Is my export uploaded anywhere?</summary>
+      <p>No. The ZIP is read with the browser's built-in <code>DecompressionStream</code> and converted by JavaScript on this page. There is no backend and no external script. Open DevTools → Network and reload: zero requests after the page loads (and none at all when this page is opened from your disk).</p>
+    </details>
+    <details>
+      <summary>Why does the report warn about Data Store and File Store?</summary>
+      <p>Pipedream's export contains workflow structure and configured props only. Data Store records, File Store files, event history, environment variables and private multi-file component code are <strong>not</strong> in the archive, and Workflows data is permanently deleted on 2027-04-30. Every converter has to tell you this by hand — store data has to be copied out separately and rebuilt in n8n (Data Tables, a database, or workflow static data).</p>
+    </details>
+    <details>
+      <summary>What happens to my secrets and OAuth connections?</summary>
+      <p>Pipedream replaces secret props with <code>&lt;redacted&gt;</code> and only exports an <code>authProvisionId</code> for connected accounts. The converter keeps those placeholders so you can see exactly what to re-enter, and lists every connection in <code>CHECKLIST.md</code>. Secret values are never asked for and never written into n8n JSON.</p>
+    </details>
+    <details>
+      <summary>My plan doesn't include ZIP export. Can I still use this?</summary>
+      <p>Yes. Fetch each workflow JSON from Pipedream's REST API yourself (one request per workflow ID — the API has no list endpoint) and either drop the JSON files here or paste one into the box above. The tool never asks for your Pipedream API key; keep it in your own terminal.</p>
+    </details>
+    <details>
+      <summary>What can't be converted automatically?</summary>
+      <p>Python, Go and Bash steps; npm packages that n8n Cloud doesn't allow; unknown registry actions; Data Store / File Store contents; private multi-file components; and some control-flow rule shapes. None of them are deleted silently: the converter leaves a clearly marked placeholder node plus a TODO in <code>CHECKLIST.md</code>.</p>
+    </details>
+    <details>
+      <summary>Is this an official Pipedream or n8n tool?</summary>
+      <p>No. Independent tool, not affiliated with Pipedream, Workday, or n8n. Pipedream, Workday and n8n are trademarks of their respective owners.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Pipedream → n8n Migration Kit</strong> — independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    <p class="fineprint">Deadlines referenced from Pipedream's public docs: Workflows deprecated 2026-12-17, export tools available until 2027-04-30, Workflows data deleted 2027-04-30. Verify current terms on <a href="https://pipedream.com/docs/workflows" target="_blank" rel="noopener">pipedream.com</a>. Generated n8n JSON must be reviewed and tested before production use.</p>
+  </div>
+</footer>
+
+<script src="assets/engine.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

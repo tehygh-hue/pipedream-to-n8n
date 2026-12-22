@@ -1,0 +1,60 @@
+{
+  "name": "Slack Alert Relay",
+  "description": "Receives alert webhooks, formats a Slack message and acknowledges the caller with $.respond.",
+  "inactive": false,
+  "settings": {},
+  "triggers": [
+    {
+      "type": "http",
+      "disabled": false,
+      "props": {
+        "method": "POST",
+        "path": "alerts/slack"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "namespace": "format_message",
+      "name": "Format Alert",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    const body = steps.trigger.event.body || {};\n    const text = `New alert: ${body.title || \"untitled\"} (${body.severity || \"info\"})`;\n    $.export(\"text\", text);\n    return { text };\n  },\n});\n"
+      }
+    },
+    {
+      "namespace": "send_slack",
+      "name": "Send Slack Message",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {
+        "slack": {
+          "authProvisionId": "apn_slack_demo"
+        },
+        "channel": "#alerts",
+        "text": "{{steps.format_message.$return_value.text}}"
+      },
+      "uses": {
+        "registry": true,
+        "key": "slack-send-message",
+        "version": "1.0.0"
+      },
+      "component_key": "slack-send-message"
+    },
+    {
+      "namespace": "ack",
+      "name": "Acknowledge Caller",
+      "lang": "nodejs20.x",
+      "disabled": false,
+      "props": {},
+      "uses": {
+        "registry": false,
+        "code": "export default defineComponent({\n  async run({ steps, $ }) {\n    await $.respond({\n      status: 200,\n      headers: { \"content-type\": \"application/json\" },\n      body: { ok: true, ts: steps.send_slack.ts || null },\n    });\n  },\n});\n"
+      }
+    }
+  ],
+  "deployments": {}
+}
