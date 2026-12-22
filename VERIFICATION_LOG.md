@@ -1,6 +1,6 @@
 # Verification log — Pipedream → n8n Migration Kit
 
-- Run: 2026-12-22T13:33:32.711470+00:00
+- Run: 2026-12-22T13:34:34.712740+00:00
 - Result: **234/234 checks passed, 0 failed**
 - Method: Node engine smoke test (`tests/engine_smoke.mjs`) + Playwright headless Chromium against the static site served on localhost (`tests/verify.py`).
 
@@ -257,5 +257,7 @@
 - Samples are synthetic exports built from Pipedream's published `workflow.json/2026.01` / `project-export/2026.01` documentation (no Pipedream account was used to produce them, and none was available).
 - No live n8n instance or Docker n8n was run in this environment; import-readiness is validated structurally (schema, node types, unique ids/names, connections, trigger presence, reachability, node-parameter sanity).
 - `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.
-- Check the actual Gumroad listing link before publishing; the site links to the existing store root `https://tehygh2.gumroad.com`.
+- The page links to the three live Gumroad listings ($9 / $19 / $29, published 2026-12-22); every guide repeats the same three buttons plus the non-affiliation disclaimer and free-tool link.
+- Guide pages (2026-12-22): after push to `main` the GitHub Pages site returned HTTP 200 for the index, the 3 guide pages, `sitemap.xml`, `robots.txt` and `assets/styles.css`.
+- External pages cited by the guides (Pipedream docs, Zapier guide, n8n docs) were read on 2026-12-22; they are linked, not archived.
 

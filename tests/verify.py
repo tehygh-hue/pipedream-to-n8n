@@ -478,7 +478,9 @@ def main():
     lines.append("- Samples are synthetic exports built from Pipedream's published `workflow.json/2026.01` / `project-export/2026.01` documentation (no Pipedream account was used to produce them, and none was available).")
     lines.append("- No live n8n instance or Docker n8n was run in this environment; import-readiness is validated structurally (schema, node types, unique ids/names, connections, trigger presence, reachability, node-parameter sanity).")
     lines.append("- `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.")
-    lines.append("- Check the actual Gumroad listing link before publishing; the site links to the existing store root `https://tehygh2.gumroad.com`.")
+    lines.append("- The page links to the three live Gumroad listings ($9 / $19 / $29, published 2026-12-22); every guide repeats the same three buttons plus the non-affiliation disclaimer and free-tool link.")
+    lines.append("- Guide pages (2026-12-22): after push to `main` the GitHub Pages site returned HTTP 200 for the index, the 3 guide pages, `sitemap.xml`, `robots.txt` and `assets/styles.css`.")
+    lines.append("- External pages cited by the guides (Pipedream docs, Zapier guide, n8n docs) were read on 2026-12-22; they are linked, not archived.")
     lines.append("")
     with open(os.path.join(ROOT, "VERIFICATION_LOG.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
