@@ -131,14 +131,13 @@ Latest result: **179/179 checks passed** (see `VERIFICATION_LOG.md`). Verified o
 ## Monetization (current state)
 
 - **Free:** full diagnosis report for every workflow + conversion of **1 workflow** + `CHECKLIST.md` / `REPORT.md` / import scripts.
-- **Full Batch Converter:** $9 (1–10 workflows) / $19 (11–50 workflows) / $29 unlimited (draft) — unlocks conversion of all workflows in the same page. Unlock is **honor-based and client-side** (FNV-1a hash in `assets/engine.js`, `UNLOCK_HASH = 0xfaf1ede0`, code `PD2N8N-FULL-2026`); the code is delivered on the Gumroad receipt. Change `UNLOCK_HASH` before publishing if you want a different code.
-- **Gumroad CTA** points to the existing store root `https://tehygh2.gumroad.com` — the Full Batch Converter listing is **not published yet** (see `GUMROAD_LISTING.md` for copy, price, and delivery notes). Replace the CTA with the direct product URL once listed.
-- **n8n Cloud affiliate: NOT applied for yet.** The site links to the plain `https://n8n.io/cloud/` page with a disclosure sentence. To apply: https://n8n.io/affiliates/ (30% for 12 months, via PartnerStack, PayPal payout, €100 minimum, paid-advertising restrictions). Once approved, replace the link and remove the "plain n8n page today" note in `index.html`.
+- **Full Batch Converter (published on Gumroad 2026-12-22):** $9 (1–10 workflows) `https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10` / $19 (11–50 workflows) `https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50` / $29 unlimited `https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited` — unlocks conversion of all workflows in the same page. Unlock is **honor-based and client-side** (FNV-1a hash in `assets/engine.js`, `UNLOCK_HASH = 0xfaf1ede0`, code `PD2N8N-FULL-2026`); the code is in each product's Content, its receipt email message, and this page's pricing card links to all three listings.
+- **n8n Cloud affiliate: applied 2026-12-22 via PartnerStack, application auto-declined the same day.** The site still links to the plain `https://n8n.io/cloud/` page with a disclosure sentence. A PartnerStack account exists (tehygh@gmail.com, business team "Pipedream to n8n Migration Kit"); the n8n GmbH program shows an "Apply again" option. Once an application is approved, replace the link and remove the "plain n8n page today" note in `index.html`. Terms: https://n8n.io/affiliates/ (30% for 12 months, PayPal payout, €100 minimum, paid-advertising restrictions).
 
 ## Pending launch steps (not done — need the user's go-ahead because they reach other people)
 
-1. Publish the $9 / $19 (and optional $29) Gumroad products with the unlock code in the receipt content; swap the CTA URL on the page.
-2. Apply for the n8n Cloud affiliate program and update the cloud link.
+1. ~~Publish the $9 / $19 / $29 Gumroad products with the unlock code in the receipt content; swap the CTA URL on the page.~~ Done 2026-12-22 (see above).
+2. ~~Apply for the n8n Cloud affiliate program~~ Submitted 2026-12-22 via PartnerStack — auto-declined same day; the cloud link stays plain (`https://n8n.io/cloud/`) until a re-application is approved.
 3. Post the free tool in the two n8n community threads from the scan (2026-10-12 `Moving off Pipedream Workflows…`, 2026-11-30 `Pipedream → n8n migration gotchas…`), Reddit r/n8n & r/automation, Show HN, X — **not posted by this task**; external posting in the user's name requires their consent.
 4. Optional day-2 features: Data Store → CSV/SQLite converter (competitor gap), free/basic plan API-pull helper, non-n8n targets.
 
