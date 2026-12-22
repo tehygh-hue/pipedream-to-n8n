@@ -129,7 +129,13 @@ def main():
             check("page: privacy badge 100% client-side", "100% client-side" in body_text or "100% in your browser" in body_text)
             check("page: data/file store mention in FAQ", "Data Store" in body_text and "File Store" in body_text)
             check("page: n8n cloud link present", page.locator('a[href="https://n8n.io/cloud/"]').count() >= 1)
-            check("page: gumroad store link present", page.locator('a[href="https://tehygh2.gumroad.com"]').count() >= 1)
+            for _tier_url in (
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10",
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50",
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited",
+            ):
+                check(f"page: gumroad link present ({_tier_url.rsplit('/', 1)[-1]})", page.locator(f'a[href="{_tier_url}"]').count() >= 1)
+            check("page: temporary 'being published' text removed", "being published" not in body_text)
             ext = [u for u in requests_seen if not (u.startswith(base) or u.startswith("data:"))]
             check("page: zero external requests on load", not ext, str(ext))
 

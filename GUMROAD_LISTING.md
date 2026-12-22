@@ -1,8 +1,11 @@
 # Gumroad listing drafts — Pipedream → n8n Full Batch Converter
 
-> Status: **draft — not published.** The site currently links to the existing store root
-> `https://tehygh2.gumroad.com`. Once a listing is published, put its URL into `index.html`
-> (pricing card button + FAQ if desired) and keep the unlock code in the product's receipt content.
+> Status: **published 2026-12-22** on `https://tehygh2.gumroad.com`:
+> - $9 (1–10 workflows): https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10
+> - $19 (11–50 workflows): https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50
+> - $29 (Unlimited): https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited
+>
+> The unlock code is in each product's Content and Receipt message; `index.html` pricing card links to all three.
 >
 > Store: `https://tehygh2.gumroad.com` (existing, owned by `tehygh@gmail.com`; fees 10% + $0.50 + 2.9% + $0.30; weekly payout, $100 minimum).
 > Unlock code for this release: **`PD2N8N-FULL-2026`** (honor-based client-side check; hash lives in `assets/engine.js`).
