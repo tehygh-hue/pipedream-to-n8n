@@ -1,7 +1,7 @@
 # Verification log — Pipedream → n8n Migration Kit
 
-- Run: 2026-12-22T08:53:42.451761+00:00
-- Result: **179/179 checks passed, 0 failed**
+- Run: 2026-12-22T13:33:32.711470+00:00
+- Result: **234/234 checks passed, 0 failed**
 - Method: Node engine smoke test (`tests/engine_smoke.mjs`) + Playwright headless Chromium against the static site served on localhost (`tests/verify.py`).
 
 ## Sample workflows verified (synthetic Pipedream `workflow.json/2026.01` exports)
@@ -124,7 +124,10 @@
 - ✅ page: privacy badge 100% client-side
 - ✅ page: data/file store mention in FAQ
 - ✅ page: n8n cloud link present
-- ✅ page: gumroad store link present
+- ✅ page: gumroad link present (pipedream-to-n8n-batch-1-10)
+- ✅ page: gumroad link present (pipedream-to-n8n-batch-11-50)
+- ✅ page: gumroad link present (pipedream-to-n8n-unlimited)
+- ✅ page: temporary 'being published' text removed
 - ✅ page: zero external requests on load
 - ✅ zip upload: 6 workflow cards
 - ✅ zip upload: summary counts (6, 2 green, 2 yellow, 2 red)
@@ -194,6 +197,58 @@
 - ✅ github-sync zip: placeholder trigger warning
 - ✅ offline: embedded demo works with network offline
 - ✅ offline: demo shows Data Store gap
+- ✅ index: links to guides/export-pipedream-free-plan.html
+- ✅ index: links to guides/datastore-to-n8n-data-table.html
+- ✅ index: links to guides/pipedream-to-n8n-step-mapping.html
+- ✅ index: canonical link
+- ✅ index: og:url matches canonical
+- ✅ guide guides/export-pipedream-free-plan.html: HTTP 200
+- ✅ guide guides/export-pipedream-free-plan.html: title
+- ✅ guide guides/export-pipedream-free-plan.html: meta description (50-170 chars)
+- ✅ guide guides/export-pipedream-free-plan.html: canonical URL
+- ✅ guide guides/export-pipedream-free-plan.html: Open Graph tags complete
+- ✅ guide guides/export-pipedream-free-plan.html: og:url matches canonical
+- ✅ guide guides/export-pipedream-free-plan.html: valid JSON-LD Article
+- ✅ guide guides/export-pipedream-free-plan.html: non-affiliation disclaimer
+- ✅ guide guides/export-pipedream-free-plan.html: free tool link present
+- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-1-10)
+- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-11-50)
+- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/export-pipedream-free-plan.html: links to the other two guides
+- ✅ guide guides/export-pipedream-free-plan.html: substantial content
+- ✅ guide guides/datastore-to-n8n-data-table.html: HTTP 200
+- ✅ guide guides/datastore-to-n8n-data-table.html: title
+- ✅ guide guides/datastore-to-n8n-data-table.html: meta description (50-170 chars)
+- ✅ guide guides/datastore-to-n8n-data-table.html: canonical URL
+- ✅ guide guides/datastore-to-n8n-data-table.html: Open Graph tags complete
+- ✅ guide guides/datastore-to-n8n-data-table.html: og:url matches canonical
+- ✅ guide guides/datastore-to-n8n-data-table.html: valid JSON-LD Article
+- ✅ guide guides/datastore-to-n8n-data-table.html: non-affiliation disclaimer
+- ✅ guide guides/datastore-to-n8n-data-table.html: free tool link present
+- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-1-10)
+- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-11-50)
+- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/datastore-to-n8n-data-table.html: links to the other two guides
+- ✅ guide guides/datastore-to-n8n-data-table.html: substantial content
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: HTTP 200
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: title
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: meta description (50-170 chars)
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: canonical URL
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: Open Graph tags complete
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: og:url matches canonical
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: valid JSON-LD Article
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: non-affiliation disclaimer
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: free tool link present
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-1-10)
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-11-50)
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: links to the other two guides
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: substantial content
+- ✅ links: 0 broken local links/anchors across index + 3 guides (66 local links)
+- ✅ links: no insecure http:// external links
+- ✅ sitemap.xml: lists main + 3 guide URLs (4 total)
+- ✅ sitemap.xml: every URL maps to a local file
+- ✅ robots.txt: allows crawling and points to sitemap
 - ✅ no page JS errors
 - ✅ no console errors
 
@@ -203,11 +258,4 @@
 - No live n8n instance or Docker n8n was run in this environment; import-readiness is validated structurally (schema, node types, unique ids/names, connections, trigger presence, reachability, node-parameter sanity).
 - `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.
 - Check the actual Gumroad listing link before publishing; the site links to the existing store root `https://tehygh2.gumroad.com`.
-
-## Live deployment check (2026-12-22)
-
-- Repository: https://github.com/tehygh-hue/pipedream-to-n8n (Public, `main`)
-- GitHub Pages: deployed from `main` / root — https://tehygh-hue.github.io/pipedream-to-n8n/
-- HTTP 200 confirmed for `/`, `/index.html`, `/assets/engine.js`, `/assets/app.js`, `/assets/styles.css`, `/samples/project_export-demo.zip`, `/README.md`, `/robots.txt`, `/sitemap.xml`.
-- Live Playwright smoke test against the deployed URL: page title OK; uploaded `project_export-demo.zip` → 6 workflow cards (green 2 / yellow 2 / red 2); external requests = 0; unlock code accepted → full kit ZIP downloaded with 6 n8n workflow JSONs, all valid against the strict validator; no page JS errors.
 

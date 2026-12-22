@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipedream Export on Free &amp; Basic Plans: 3 Ways Out Before 2027</title>
+<meta name="description" content="Pipedream's ZIP export can fail on Free/Basic plans (it relies on File Store). 3 ways to get your workflow JSON out before the March 2027 cutoff.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html">
+<meta property="og:title" content="Pipedream Export on Free &amp; Basic Plans: 3 Ways Out Before 2027">
+<meta property="og:description" content="Why the official Pipedream Export button can fail without a File Store — and the REST API, GitHub Sync and manual routes that still work, with the 2027 deadlines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html">
+<meta property="og:site_name" content="Pipedream → n8n Migration Kit">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pipedream Export on Free &amp; Basic Plans: 3 Ways Out Before 2027">
+<meta name="twitter:description" content="Why the official Pipedream Export button can fail on Free/Basic plans, and 3 working ways to get your workflow JSON out before the 2027 deadlines.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M16 40V24h9.5c5 0 8 2.6 8 7s-3 7-8 7H22v2zm6-8h3c2 0 3-.9 3-2.5S27 27 25 27h-3z' fill='%23f472b6'/%3E%3Cpath d='M40 24v16h9' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pipedream Export on Free & Basic Plans: 3 Ways Out Before 2027","description":"Why the official Pipedream ZIP export can fail on Free and Basic plans, and three working ways to get workflow JSON out before the 2027 deadlines.","datePublished":"2026-12-22","dateModified":"2026-12-22","mainEntityOfPage":"https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html","author":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"},"publisher":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Pipedream to n8n Migration Kit home">
+      <span class="brand-mark" aria-hidden="true">⇄</span>
+      <span class="brand-text">Pipedream <span class="arrow">→</span> n8n <span class="brand-sub">Migration Kit</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html#tool">Analyzer</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../index.html#pricing">Full batch</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero guide-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Export on Free &amp; Basic plans</p>
+      <p class="eyebrow">Pipedream Workflows export guide · updated 2026-12-22</p>
+      <h1>Pipedream export on Free and Basic plans: <span class="hl">what still works</span> before the 2027 deadlines</h1>
+      <p class="lede">Pipedream's official ZIP export saves the archive into the project's File Store — a feature Pipedream lists for Advanced plans and above. If you are on Free or Basic, the Export button can fail or stay empty, and upgrading is no longer possible. Here are the three routes that still get your workflow JSON out, with the exact dates.</p>
+      <ul class="badges" aria-label="Guide facts">
+        <li>📅 Export tool: until 2027-04-30 (Pipedream) / 2027-03-31 (Zapier)</li>
+        <li>🗑️ Workflows data deleted 2027-04-30</li>
+        <li>🧰 3 working export routes</li>
+        <li>🔒 Free, in-browser converter</li>
+      </ul>
+      <p class="disclaimer-line">Independent guide. Not affiliated with Pipedream, Workday, or n8n. Pipedream, Workday and n8n are trademarks of their respective owners.</p>
+    </div>
+  </section>
+
+  <section class="wrap guide">
+    <div class="guide-body">
+
+      <h2 id="short-version">The short version</h2>
+      <div class="callout warn">
+        <p class="callout-title">Key dates</p>
+        <ul>
+          <li><strong>2026-12-17</strong> — Pipedream Workflows and String were deprecated, after Workflows went offline on 2026-12-04. Active Workflows subscriptions were canceled with prorated refunds. <a href="https://pipedream.com/docs/workflows" target="_blank" rel="noopener">Pipedream deprecation notice</a></li>
+          <li><strong>2027-03-31</strong> — the export deadline named in Zapier's guide, and the date Pipedream originally planned to sunset Workflows. Treat this as the safe cutoff. <a href="https://zapier.com/blog/pipedream-workflows/" target="_blank" rel="noopener">Zapier guide (2026-12-18)</a></li>
+          <li><strong>2027-04-30</strong> — last day the Pipedream export tool is documented to work, and the day <strong>all Workflows data is permanently deleted</strong>, including connected-account credentials and OAuth tokens. <a href="https://pipedream.com/docs/workflows" target="_blank" rel="noopener">Pipedream deprecation notice</a></li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <p class="callout-title">On a Free or Basic plan?</p>
+        <ul>
+          <li>Try the official export first (it takes a minute and costs nothing): the <a href="https://connect.pipedream.com/@/workflows-export" target="_blank" rel="noopener">Workflows export page</a> builds one archive per project in the background. If the row finishes and shows <em>Download</em>, you are done — drop the ZIP into the <a href="../index.html#tool">free analyzer</a>.</li>
+          <li>If the row never produces a download, or the button is unavailable, use the <strong>REST API route</strong> (Option 1 below). It needs one API key and one request per workflow.</li>
+          <li>Pipedream stopped accepting new Workflows subscriptions on 2026-09-30, so "upgrade to Advanced" is not a way out.</li>
+        </ul>
+      </div>
+
+      <h2 id="why-export-fails">Why the Export button may not work on Free or Basic</h2>
+      <p>Two pieces of Pipedream's own documentation combine into the problem:</p>
+      <ul>
+        <li>The export flow described in Pipedream's docs and in Zapier's guide finishes by having you open <strong>File Store</strong> in the project and download <code>project_export-&lt;project_id&gt;.zip</code> from there — the archive is written into the project's File Store. (Earlier revisions of the export docs said this outright; the current page walks through the same File Store download step.)</li>
+        <li>Pipedream's <a href="https://pipedream.com/docs/workflows/data-management/file-stores" target="_blank" rel="noopener">File Stores docs</a> and plan limits state that File Stores are available to Advanced plans and above. GitHub Sync is in the same tier.</li>
+      </ul>
+      <p>Pipedream does not print a plan restriction on the export page itself, and we have not been able to test a Free or Basic workspace directly. Community write-ups and competing migration tools report the same conclusion: on Free or Basic the export is very likely to fail. Treat that as <strong>very likely, not certain</strong> — so try the export button once, then fall through to the options below.</p>
+      <p>What the export page does tell you, per <a href="https://pipedream.com/docs/workflows/export-workflows" target="_blank" rel="noopener">Pipedream's Export Workflows docs</a>:</p>
+      <ul>
+        <li>It lists the projects in the workspace — the first 500, if you have more.</li>
+        <li>Export runs <strong>one project at a time</strong>, in the background. A large project can take longer than 10 minutes.</li>
+        <li>Each project can have <strong>one export at a time</strong>. To re-export after changing a workflow, click <em>Delete export</em> and start again (this removes the archive only, not your workflows).</li>
+        <li>The file is named <code>project_export-&lt;project_id&gt;.zip</code>.</li>
+      </ul>
+
+      <h2 id="what-export-contains">What the official ZIP export contains — and what it never does</h2>
+      <p>If the export does work for you, the archive keeps your project's folder structure and contains a <code>manifest.json</code> plus one workflow JSON file per exported workflow:</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Item</th><th>What you get</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>manifest.json</code></td><td>Every workflow in the project with a status: <code>exported</code>, <code>skipped_never_deployed</code>, or <code>skipped_export_limit</code>. Each workflow also has a <code>warnings</code> list naming the steps and props you must re-enter or reconnect.</td></tr>
+            <tr><td>Workflow files (<code>workflow.json/2026.01</code>)</td><td>Latest deployed version: metadata, <code>triggers</code> (type and configuration), <code>steps</code> in order (code, or component key + version, plus configured props), and <code>deployments</code> (the steps inside if/else and switch branches).</td></tr>
+            <tr><td>Configured props</td><td>Plain values as you configured them. Secret props, HTTP auth objects, and props with no declaration come back as <code>&lt;redacted&gt;</code>. Connected accounts come back only as an <code>authProvisionId</code>.</td></tr>
+            <tr><td>Limits</td><td>One export covers up to <strong>500 workflows or 256 MB</strong> of workflow content, whichever comes first. If <code>truncated: true</code>, the remaining workflows are marked <code>skipped_export_limit</code> — move them to another project and export that one.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><strong>Not in the export, on any plan:</strong> secret prop values, connected accounts (credentials and OAuth tokens), environment variables, event history, Data Store records, File Store files, and the source code of private multi-file components. See the companion guide on <a href="datastore-to-n8n-data-table.html">moving Data Store and File Store data to n8n</a>.</p>
+
+      <h2 id="option-1-rest-api">Option 1 — Pull workflow JSON from the REST API (plan-independent)</h2>
+      <p>Pipedream documents a REST endpoint that returns a single workflow's definition, including triggers, steps, component configuration and props: <code>GET https://api.pipedream.com/v1/workflows/{workflow_id}?org_id={workspace_id}</code> (<a href="https://pipedream.com/docs/rest-api/api-reference/workflows/get-a-workflows-details" target="_blank" rel="noopener">API reference</a>). The API reference does not mention plan restrictions, but nobody has publicly confirmed it on Free or Basic — <strong>test one workflow before looping over everything</strong>.</p>
+      <h3>What you need</h3>
+      <ul>
+        <li><strong>An API key</strong> from your Pipedream account settings. Keep it on your own machine — never paste it into a web page or a shared chat.</li>
+        <li><strong>Your workspace ID</strong> (<code>o_...</code>), shown in workspace settings.</li>
+        <li><strong>Workflow IDs</strong> (<code>p_...</code>), which appear in each workflow's URL. There is no documented endpoint that lists all workflows (feature request <a href="https://github.com/PipedreamHQ/pipedream/issues/16720" target="_blank" rel="noopener">PipedreamHQ/pipedream#16720</a> is still open), so collect the IDs from the dashboard. The workspace <em>⋯</em> menu's <em>Export tree as text</em> option gives you a plain-text tree that contains every <code>p_</code> ID.</li>
+      </ul>
+      <h3>Test with one workflow</h3>
+      <pre><code>curl "https://api.pipedream.com/v1/workflows/p_abc123?org_id=o_abc123" \
+  -H "Authorization: Bearer $PIPEDREAM_API_KEY" \
+  -o p_abc123.json</code></pre>
+      <h3>Then pull the rest</h3>
+      <p>Save one workflow ID per line in <code>workflow_ids.txt</code>:</p>
+      <pre><code>ORG_ID=o_abc123
+mkdir -p pd-workflows
+while read -r id; do
+  curl -s "https://api.pipedream.com/v1/workflows/${id}?org_id=${ORG_ID}" \
+    -H "Authorization: Bearer ${PIPEDREAM_API_KEY}" \
+    -o "pd-workflows/${id}.json"
+done &lt; workflow_ids.txt</code></pre>
+      <div class="callout warn">
+        <p class="callout-title">Three things to check on your first pull</p>
+        <ul>
+          <li><strong>Does the response include your code?</strong> Pipedream's API reference sample response does not show the source of code steps. If your JSON comes back without the code for a step, copy that step's code from the dashboard by hand before the data is deleted.</li>
+          <li><strong>Branch steps.</strong> Steps inside if/else and switch blocks live in separate pipelines in Pipedream's API; a single workflow request may not include everything inside those branches. Compare the pull against what you see in the dashboard.</li>
+          <li><strong>Plan limits.</strong> If the first request returns an auth or plan error on Free/Basic, fall back to copying by hand (Option 3).</li>
+        </ul>
+      </div>
+      <p>Every JSON file you pull can be dropped straight into our <a href="../index.html#tool">free analyzer</a> (several files at once) — it reads single workflow JSON as well as full <code>project_export-*.zip</code> archives.</p>
+
+      <h2 id="option-2-github-sync">Option 2 — GitHub Sync repository (only if the project was synced)</h2>
+      <p>If a project was ever connected to GitHub Sync, its repository already holds a <code>workflow.yaml</code> per workflow and the source of each code step in <code>entry.js</code> files. Clone or download that repository before it disappears.</p>
+      <ul>
+        <li>GitHub Sync is listed among the Advanced-plan features, so Free and Basic workspaces most likely never had it. Check your GitHub account first.</li>
+        <li>The YAML holds steps and props but <strong>not trigger settings or secret values</strong> — copy the trigger configuration from the dashboard.</li>
+        <li>Our analyzer accepts a GitHub Sync repository ZIP (or its files) as input on a best-effort basis: it reads the minimal YAML, resolves code from <code>entry.js</code>, and adds a Manual Trigger placeholder because the YAML carries no trigger.</li>
+      </ul>
+
+      <h2 id="option-3-manual">Option 3 — Copy by hand (always works)</h2>
+      <p>Slow, but it works on every plan and needs no API key. For each workflow you care about, copy:</p>
+      <ul>
+        <li><strong>Trigger settings</strong> — HTTP method, path and response mode; timer cron expression and timezone; form fields; or the source and its configured props.</li>
+        <li><strong>Each step</strong> — its name, its type or registry component key and version, its configured props, and the full code of every code step.</li>
+        <li><strong>Control flow</strong> — the if/else and switch conditions and which steps sit in each branch.</li>
+        <li><strong>What the export would have left out anyway</strong> — connected accounts (so you know what to reconnect), environment variables, secret values, Data Store keys and values, and the list of File Store files (download the files themselves — Pipedream lets you download File Store files directly from the dashboard).</li>
+      </ul>
+      <p>A pasted workflow JSON (assembled from the dashboard's code view or a single API response) can be analyzed directly in the <a href="../index.html#tool">paste box</a> of the free tool.</p>
+
+      <h2 id="checklist">Export checklist (Free / Basic)</h2>
+      <ul class="checklist">
+        <li>Try the <a href="https://connect.pipedream.com/@/workflows-export" target="_blank" rel="noopener">official export page</a> once per project — grab any ZIP that does finish.</li>
+        <li>Create a Pipedream API key and note your workspace ID (<code>o_...</code>).</li>
+        <li>Collect the workflow IDs (<code>p_...</code>), e.g. from the workspace <em>⋯ → Export tree as text</em>.</li>
+        <li>Pull one workflow with the API and check whether the JSON includes code steps.</li>
+        <li>Pull the rest, or copy code and trigger settings by hand where the API is thin.</li>
+        <li>Download File Store files and export Data Store records separately (they are never in the export).</li>
+        <li>Record connected accounts and environment variables you will need to recreate.</li>
+        <li>Run everything through the free analyzer and keep the generated <code>CHECKLIST.md</code>.</li>
+        <li>Finish before <strong>2027-03-31</strong>; data is deleted <strong>2027-04-30</strong>.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Can I still use the official export on the Free or Basic plan?</summary>
+          <p>Try it — it may work, or it may fail because the archive is written to the project's File Store. Pipedream does not state a plan restriction on the export page, so one attempt is the only way to know for your workspace. If it does not finish, use the REST API route above.</p>
+        </details>
+        <details>
+          <summary>Is there an endpoint that lists all my workflow IDs?</summary>
+          <p>Not a documented one. Pipedream's public feature request for a list endpoint is still open. Read the IDs from workflow URLs or from the workspace <em>Export tree as text</em> output.</p>
+        </details>
+        <details>
+          <summary>The API response has no code for my code steps. What now?</summary>
+          <p>Copy the code from the dashboard by hand (Option 3) or check whether a GitHub Sync repository holds the <code>entry.js</code> files. The API reference sample response does not show code step source, so this varies by workflow and plan.</p>
+        </details>
+        <details>
+          <summary>My workflows already stopped running on 2026-12-04. Can I still export?</summary>
+          <p>Yes — the export tool and the REST API exist specifically to get your definitions out. Export tools are documented to stay available until 2027-04-30, and all Workflows data is permanently deleted on that date. Zapier's guide names 2027-03-31 as the export cutoff, so do not wait.</p>
+        </details>
+        <details>
+          <summary>Does this affect Pipedream Connect?</summary>
+          <p>No. Pipedream says Connect (API, MCP servers, API proxy) is unaffected; only Workflows and String are deprecated.</p>
+        </details>
+        <details>
+          <summary>How do I turn the JSON into n8n workflows?</summary>
+          <p>Use the free, 100% in-browser <a href="../index.html#tool">Pipedream → n8n analyzer</a>: drop your ZIP or JSON files to get a difficulty report, the mapping preview, secrets checklist, Data Store / File Store warnings and n8n-ready JSON for one workflow. The whole project can be converted with the <a href="../index.html#pricing">$9 / $19 / $29 batch converter</a>.</p>
+        </details>
+      </div>
+
+      <div class="cta-card">
+        <h2>Turn what you exported into n8n workflows — free in your browser</h2>
+        <p>Drop your <code>project_export-*.zip</code>, REST API JSON files or pasted workflow JSON. Nothing leaves your device. Full batch conversion (all workflows + kit ZIP) is a one-time Gumroad purchase.</p>
+        <div class="cta-actions">
+          <a class="primary-btn small" href="../index.html#tool">Open the free analyzer →</a>
+          <a class="ghost-btn" href="../index.html#pricing">See what the full batch includes</a>
+        </div>
+        <div class="tier-row">
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10" target="_blank" rel="noopener">1–10 workflows · $9 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50" target="_blank" rel="noopener">11–50 workflows · $19 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited" target="_blank" rel="noopener">Unlimited workflows · $29 →</a>
+        </div>
+        <p class="fineprint">Instant checkout on Gumroad; your receipt contains the unlock code. Processing stays 100% in your browser. Independent tool — not affiliated with Pipedream, Workday, or n8n.</p>
+      </div>
+
+      <nav class="prev-next" aria-label="Related guides">
+        <a href="datastore-to-n8n-data-table.html"><span class="lbl">Next guide</span><span class="ttl">Data Store &amp; File Store → n8n Data Tables</span></a>
+        <a href="pipedream-to-n8n-step-mapping.html"><span class="lbl">Next guide</span><span class="ttl">Pipedream → n8n step mapping table</span></a>
+        <a href="../index.html#tool"><span class="lbl">Free tool</span><span class="ttl">Analyze your export in the browser</span></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Pipedream → n8n Migration Kit</strong> — independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    <p class="fineprint">Deadlines and export structure referenced from Pipedream's public docs (pipedream.com/docs/workflows, pipedream.com/docs/workflows/export-workflows) and Zapier's migration guide (zapier.com/blog/pipedream-workflows/), both read on 2026-12-22. Verify current terms on pipedream.com. Generated n8n JSON must be reviewed and tested before production use.</p>
+  </div>
+</footer>
+</body>
+</html>

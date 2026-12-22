@@ -325,6 +325,101 @@ def main():
             check("offline: demo shows Data Store gap", "Data Store" in demo_text)
             ctx.set_offline(False)
 
+            # ---------- SEO guide pages + internal links + sitemap
+            import xml.etree.ElementTree as ET
+
+            SITE = "https://tehygh-hue.github.io/pipedream-to-n8n"
+            TIER_URLS = (
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10",
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50",
+                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited",
+            )
+            guide_specs = [
+                ("guides/export-pipedream-free-plan.html", "Pipedream Export on Free & Basic Plans"),
+                ("guides/datastore-to-n8n-data-table.html", "Pipedream Data Store & File Store"),
+                ("guides/pipedream-to-n8n-step-mapping.html", "Pipedream → n8n Step Mapping"),
+            ]
+            guide_urls = [f"{SITE}/{g[0]}" for g in guide_specs]
+            page.goto(base + "/index.html", wait_until="networkidle")
+            for _rel, _ in guide_specs:
+                check(f"index: links to {_rel}", page.locator(f'a[href="{_rel}"]').count() >= 1)
+            check("index: canonical link", (page.get_attribute('link[rel="canonical"]', "href") or "") == f"{SITE}/")
+            check("index: og:url matches canonical", (page.get_attribute('meta[property="og:url"]', "content") or "") == f"{SITE}/", page.get_attribute('meta[property="og:url"]', "content") or "")
+            for rel, title_part in guide_specs:
+                resp = page.goto(base + "/" + rel, wait_until="networkidle")
+                check(f"guide {rel}: HTTP 200", resp is not None and resp.status == 200, resp.status if resp else "no response")
+                title = page.title()
+                check(f"guide {rel}: title", title_part.lower() in title.lower(), title)
+                meta_desc = page.get_attribute('meta[name="description"]', "content") or ""
+                check(f"guide {rel}: meta description (50-170 chars)", 50 <= len(meta_desc) <= 170, f"len={len(meta_desc)}")
+                canonical = page.get_attribute('link[rel="canonical"]', "href") or ""
+                check(f"guide {rel}: canonical URL", canonical == f"{SITE}/{rel}", canonical)
+                og = {k: (page.get_attribute(f'meta[property="{k}"]', "content") or "") for k in ("og:title", "og:description", "og:type", "og:url")}
+                check(f"guide {rel}: Open Graph tags complete", all(og.values()), str(og))
+                check(f"guide {rel}: og:url matches canonical", og.get("og:url") == canonical, og.get("og:url"))
+                ld_text = page.locator('script[type="application/ld+json"]').first.text_content() or ""
+                try:
+                    ld = json.loads(ld_text)
+                except Exception:
+                    ld = {}
+                check(f"guide {rel}: valid JSON-LD Article", ld.get("@type") == "Article" and bool(ld.get("headline")), str(ld)[:120])
+                btxt = page.inner_text("body")
+                check(f"guide {rel}: non-affiliation disclaimer", "Not affiliated with Pipedream, Workday, or n8n" in btxt)
+                check(f"guide {rel}: free tool link present", page.locator('a[href="../index.html#tool"]').count() >= 1)
+                for _tier_url in TIER_URLS:
+                    check(f"guide {rel}: gumroad link ({_tier_url.rsplit('/', 1)[-1]})", page.locator(f'a[href="{_tier_url}"]').count() >= 1)
+                others = [o[0].split("/")[-1] for o in guide_specs if o[0] != rel]
+                check(f"guide {rel}: links to the other two guides", all(page.locator(f'a[href="{o}"]').count() >= 1 for o in others), str(others))
+                check(f"guide {rel}: substantial content", len(btxt) > 4000, f"len={len(btxt)}")
+
+            # static local-link + anchor scan across index and the 3 guides
+            root_files = ["index.html"] + [g[0] for g in guide_specs]
+            ids_by_file = {}
+            links_by_file = {}
+            ext_scheme = []
+            for rf in root_files:
+                htmltext = open(os.path.join(ROOT, rf), encoding="utf-8").read()
+                ids_by_file[rf] = set(re.findall(r'\bid="([^"]+)"', htmltext))
+                links_by_file[rf] = re.findall(r'(?:href|src)="([^"]+)"', htmltext)
+                ext_scheme += [f"{rf} -> {u}" for u in links_by_file[rf] if u.startswith("http://") or u.startswith("//")]
+            broken = []
+            total_links = 0
+            for rf, links in links_by_file.items():
+                base_dir = os.path.dirname(os.path.join(ROOT, rf))
+                for link in links:
+                    if link.startswith(("http://", "https://", "mailto:", "data:", "javascript:")):
+                        continue
+                    total_links += 1
+                    target, _, frag = link.partition("#")
+                    if target == "":
+                        target_path = os.path.join(ROOT, rf)
+                    else:
+                        target_path = os.path.normpath(os.path.join(base_dir, target))
+                    target_rel = os.path.relpath(target_path, ROOT)
+                    if not os.path.exists(target_path):
+                        broken.append(f"{rf} -> {link} (missing file)")
+                        continue
+                    if frag and target_rel in ids_by_file and frag not in ids_by_file[target_rel]:
+                        broken.append(f"{rf} -> {link} (missing #{frag})")
+            check(f"links: 0 broken local links/anchors across index + 3 guides ({total_links} local links)", not broken, "; ".join(broken[:8]))
+            check("links: no insecure http:// external links", not ext_scheme, "; ".join(ext_scheme[:5]))
+
+            # sitemap.xml + robots.txt
+            sitemap_text = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
+            try:
+                sm = ET.fromstring(sitemap_text)
+                ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+                locs = [e.text for e in sm.findall("s:url/s:loc", ns)]
+            except Exception as exc:
+                locs = []
+                check("sitemap.xml: parses as XML", False, str(exc))
+            expected_locs = [f"{SITE}/"] + guide_urls
+            check("sitemap.xml: lists main + 3 guide URLs (4 total)", sorted(locs) == sorted(expected_locs), str(locs))
+            missing_sm_files = [u for u in locs if not os.path.exists(os.path.join(ROOT, u.replace(f"{SITE}/", "") or "index.html"))]
+            check("sitemap.xml: every URL maps to a local file", not missing_sm_files, str(missing_sm_files))
+            robots = open(os.path.join(ROOT, "robots.txt"), encoding="utf-8").read()
+            check("robots.txt: allows crawling and points to sitemap", "Allow: /" in robots and f"Sitemap: {SITE}/sitemap.xml" in robots, robots.strip())
+
             # ---------- console/page errors
             check("no page JS errors", not page_errors, "; ".join(page_errors)[:400])
             check("no console errors", not console_errors, "; ".join(console_errors)[:400])

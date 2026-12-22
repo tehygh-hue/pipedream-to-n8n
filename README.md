@@ -81,18 +81,21 @@ Translated Code nodes get a preamble that provides:
 
 ```
 index.html                 Single-page app (no external resources)
+guides/                    3 static SEO guide pages (export on Free/Basic, Data Store → n8n Data Tables, step mapping)
 assets/engine.js           Pure JS engine: ZIP read/write, minimal YAML, parser, analyzer, converter, reports, validator
 assets/app.js              UI wiring, downloads, embedded demo project
-assets/styles.css          Styles
+assets/styles.css          Styles (index + guides)
+sitemap.xml, robots.txt    Crawl basics for the 4 public URLs
 samples/                   6 synthetic Pipedream workflow.json/2026.01 exports + manifest.json
   project_export-demo.zip  manifest + 6 workflows (built by tests/build_samples.py)
   github-sync-demo.zip     workflow.yaml + fetch_issues/entry.js
 tests/engine_smoke.mjs     Node 18+ unit/smoke checks (101 checks)
 tests/n8n_validate.py      Strict structural n8n workflow validator
-tests/verify.py            Playwright end-to-end verification (179 checks incl. node smoke)
+tests/verify.py            Playwright end-to-end verification (234 checks incl. node smoke + guide SEO/link checks)
 tests/results.json         Last verification output
 VERIFICATION_LOG.md        Human-readable verification log
 GUMROAD_LISTING.md         $9 / $19 / $29 listing drafts + launch checklist
+COMMUNITY_DRAFTS.md        Value-first reply drafts for n8n forum / Reddit / HN / X — NOT posted
 ```
 
 ## Run locally
@@ -115,7 +118,7 @@ node tests/engine_smoke.mjs
 python3 tests/verify.py
 ```
 
-Latest result: **179/179 checks passed** (see `VERIFICATION_LOG.md`). Verified on the 6 synthetic samples:
+Latest result: **234/234 checks passed** (see `VERIFICATION_LOG.md`). Verified on the 6 synthetic samples:
 
 | Sample | Scenario | Signal |
 | --- | --- | --- |
@@ -138,11 +141,27 @@ Latest result: **179/179 checks passed** (see `VERIFICATION_LOG.md`). Verified o
 
 1. ~~Publish the $9 / $19 / $29 Gumroad products with the unlock code in the receipt content; swap the CTA URL on the page.~~ Done 2026-12-22 (see above).
 2. ~~Apply for the n8n Cloud affiliate program~~ Submitted 2026-12-22 via PartnerStack — auto-declined same day; the cloud link stays plain (`https://n8n.io/cloud/`) until a re-application is approved.
-3. Post the free tool in the two n8n community threads from the scan (2026-10-12 `Moving off Pipedream Workflows…`, 2026-11-30 `Pipedream → n8n migration gotchas…`), Reddit r/n8n & r/automation, Show HN, X — **not posted by this task**; external posting in the user's name requires their consent.
+3. Post the free tool in the two n8n community threads from the scan (2026-10-12 `Moving off Pipedream Workflows…`, 2026-11-30 `Pipedream → n8n migration gotchas…`), Reddit r/n8n & r/automation, Show HN, X — **not posted by this task**; external posting in the user's name requires their consent. Ready-to-paste drafts: `COMMUNITY_DRAFTS.md`.
 4. Optional day-2 features: Data Store → CSV/SQLite converter (competitor gap), free/basic plan API-pull helper, non-n8n targets.
+
+## SEO guides (added 2026-12-22)
+
+Three static pages under `guides/`, linked from the index "Migration guides" section and the footer, listed in `sitemap.xml`:
+
+- `guides/export-pipedream-free-plan.html` — why the official ZIP export can fail on Free/Basic plans (File Store dependency) and three routes out: dashboard export, REST API pull, GitHub Sync, manual copy; 2027-03-31 / 2027-04-30 deadlines.
+- `guides/datastore-to-n8n-data-table.html` — Data Store records & File Store files are never in the export; inventory → export → CSV → n8n Data Tables import → rewrite `this.dataStore.*` calls, plus a full checklist.
+- `guides/pipedream-to-n8n-step-mapping.html` — triggers, control flow, code shims, the 18 app action families + 3 core nodes mapped to n8n nodes and credentials; Python/Go/Bash and npm warning fixes.
+
+Each guide has its own `<title>`, meta description, canonical URL, Open Graph + Twitter meta, Article JSON-LD, the non-affiliation disclaimer, links to the free analyzer and the three live Gumroad tier buttons. `tests/verify.py` checks all of it (SEO tags, JSON-LD, internal links/anchors across index + guides, sitemap, robots) — 234/234 passing.
+
+Community drafts (n8n forum ×2, r/n8n, r/automation, Show HN, X) are in `COMMUNITY_DRAFTS.md` — **not posted**; posting in the user's name needs their explicit go-ahead.
 
 ## Sources for deadline / export-format facts
 
 - Pipedream Export Workflows docs: https://pipedream.com/docs/workflows/export-workflows
 - Pipedream Workflows deprecation: https://pipedream.com/docs/workflows
-- Community threads referenced in `monetization_2500/ASYMMETRIC_SCAN_2026-12-22.md` §3.3.
+- Pipedream Data Stores / File Stores / Node.js Data Stores docs: https://pipedream.com/docs/workflows/data-management/data-stores · https://pipedream.com/docs/workflows/data-management/file-stores · https://pipedream.com/docs/workflows/building-workflows/code/nodejs/using-data-stores/
+- Pipedream REST API — Get a workflow's details: https://pipedream.com/docs/rest-api/api-reference/workflows/get-a-workflows-details
+- Zapier migration guide (2026-12-18, 2027-03-31 export cutoff): https://zapier.com/blog/pipedream-workflows/
+- n8n docs: Data tables (https://docs.n8n.io/build/work-with-data/data-tables), Data Table node, Code node, Enable modules in Code node, DataTable API
+- Community threads referenced in `monetization_2500/ASYMMETRIC_SCAN_2026-12-22.md` §3.3 (n8n community threads 320920, 331940).

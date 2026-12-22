@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipedream → n8n Step Mapping: Triggers, Code &amp; Top 20 Actions</title>
+<meta name="description" content="Pipedream Workflows triggers, control flow, code helpers and the top 20 action families mapped to n8n nodes — plus fixes for Python and npm warnings.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html">
+<meta property="og:title" content="Pipedream → n8n Step Mapping: Triggers, Code &amp; Top 20 Actions">
+<meta property="og:description" content="Full mapping table for migrating Pipedream Workflows to n8n: HTTP/Timer/Form/source triggers, If/Switch/Filter/Delay, Code shims, the top 20 action families — and how to handle Python and npm warnings.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html">
+<meta property="og:site_name" content="Pipedream → n8n Migration Kit">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pipedream → n8n Step Mapping: Triggers, Code &amp; Top 20 Actions">
+<meta name="twitter:description" content="Every Pipedream trigger, control-flow block, code helper and the top 20 action families mapped to n8n nodes — plus Python and npm warning fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M16 40V24h9.5c5 0 8 2.6 8 7s-3 7-8 7H22v2zm6-8h3c2 0 3-.9 3-2.5S27 27 25 27h-3z' fill='%23f472b6'/%3E%3Cpath d='M40 24v16h9' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pipedream → n8n Step Mapping: Triggers, Code & Top 20 Actions","description":"Pipedream Workflows triggers, control flow, code helpers and the top 20 action families mapped to n8n nodes, with fixes for Python and npm warnings.","datePublished":"2026-12-22","dateModified":"2026-12-22","mainEntityOfPage":"https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html","author":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"},"publisher":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Pipedream to n8n Migration Kit home">
+      <span class="brand-mark" aria-hidden="true">⇄</span>
+      <span class="brand-text">Pipedream <span class="arrow">→</span> n8n <span class="brand-sub">Migration Kit</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html#tool">Analyzer</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../index.html#pricing">Full batch</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero guide-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Step mapping</p>
+      <p class="eyebrow">Pipedream → n8n mapping reference · updated 2026-12-22</p>
+      <h1>Pipedream → n8n step mapping: <span class="hl">triggers, code, control flow and the top 20 actions</span></h1>
+      <p class="lede">Every Pipedream Workflows building block — the five trigger types, if/else and switch control flow, code-step helpers, and the 20+ most common registry actions — mapped to the n8n node that replaces it, with the credential each one needs and how the free converter rewrites your Node.js code.</p>
+      <ul class="badges" aria-label="Guide facts">
+        <li>🔁 5 trigger types + 13 source-trigger families</li>
+        <li>🧩 21 action mappings</li>
+        <li>🐍 Python / Go / Bash handling</li>
+        <li>📦 npm import warnings</li>
+      </ul>
+      <p class="disclaimer-line">Independent guide. Not affiliated with Pipedream, Workday, or n8n. Pipedream, Workday and n8n are trademarks of their respective owners.</p>
+    </div>
+  </section>
+
+  <section class="wrap guide">
+    <div class="guide-body">
+
+      <h2 id="short-version">The short version</h2>
+      <div class="callout">
+        <p class="callout-title">How the free converter maps things</p>
+        <ul>
+          <li><strong>Triggers</strong> — HTTP → <code>Webhook</code>, Timer → <code>Schedule Trigger</code>, Form → <code>Form Trigger</code>, Email → <code>Email Trigger (IMAP)</code>, app event sources → the matching native <code>*Trigger</code> node when recognised (otherwise a <code>Manual Trigger</code> placeholder).</li>
+          <li><strong>Control flow</strong> — If/else → <code>If</code>, Switch → <code>Switch</code>, Filter → <code>If</code>, Delay → <code>Wait</code>, End → <code>No Operation</code>, <code>$.respond</code> → <code>Respond to Webhook</code>.</li>
+          <li><strong>Code</strong> — Node.js steps become <code>Code</code> nodes with a Pipedream compatibility shim; Python / Go / Bash steps become a <code>Code</code> placeholder that keeps your original source and throws an instruction.</li>
+          <li><strong>Actions</strong> — the top ~20 app families map to native n8n nodes; anything else becomes an <code>HTTP Request</code> placeholder with the original props kept in the node's notes.</li>
+          <li>Nothing is ever deleted silently: unmapped steps, placeholder conditions and unparsable rules get a TODO in <code>CHECKLIST.md</code> and a warning in the report.</li>
+        </ul>
+      </div>
+
+      <h2 id="triggers">1. Triggers → n8n trigger nodes</h2>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Pipedream trigger</th><th>n8n node</th><th>What to check after import</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>HTTP</strong> (<code>method</code>, <code>path</code>)</td><td><code>Webhook</code> v2 — response mode <code>onReceived</code>; switches to <code>responseNode</code> + an auto-appended <code>Respond to Webhook</code> when the workflow calls <code>$.respond</code></td><td>Keep the old Pipedream URL working during cut-over, or point the caller at the new n8n webhook URL; method and path are copied.</td></tr>
+            <tr><td><strong>Timer</strong> (<code>cron</code> + <code>timezone</code>, or <code>interval_seconds</code>)</td><td><code>Schedule Trigger</code> v1.2 — <code>cronExpression</code> or interval, timezone in <code>options.timezone</code></td><td>Cron syntax is preserved; confirm the timezone matches your Pipedream setting.</td></tr>
+            <tr><td><strong>Form</strong></td><td><code>Form Trigger</code> with placeholder fields (review)</td><td>Recreate field labels and types from the Pipedream form definition.</td></tr>
+            <tr><td><strong>Email</strong></td><td><code>Email Trigger (IMAP)</code> placeholder</td><td>Recreate the mailbox credential and folder filters.</td></tr>
+            <tr><td><strong>Source trigger</strong> — <code>slack-*</code>, <code>google_sheets-*</code>, <code>github-*</code>, <code>stripe-*</code>, <code>airtable-*</code>, <code>notion-*</code>, <code>telegram-*</code>, <code>discord-*</code>, <code>gmail-*</code>, <code>google_calendar-*</code>, <code>hubspot-*</code>, <code>shopify-*</code>, <code>google_drive-*</code></td><td>Matching native node when the key matches one of those families: <code>Slack Trigger</code>, <code>Google Sheets Trigger</code>, <code>GitHub Trigger</code>, <code>Stripe Trigger</code>, <code>Airtable Trigger</code>, <code>Notion Trigger</code>, <code>Telegram Trigger</code>, <code>Discord Trigger</code>, <code>Gmail Trigger</code>, <code>Google Calendar Trigger</code>, <code>HubSpot Trigger</code>, <code>Shopify Trigger</code>, <code>Google Drive Trigger</code></td><td>Re-select the connected account and event filter (the export keeps configured props, not credentials).</td></tr>
+            <tr><td>Source trigger not in that list</td><td><code>Manual Trigger</code> placeholder + warning</td><td>Build the trigger by hand from the source's event definition.</td></tr>
+            <tr><td>No trigger in the export (GitHub Sync YAML)</td><td><code>Manual Trigger</code> placeholder + “No trigger in export” warning</td><td>The GitHub Sync <code>workflow.yaml</code> has no trigger settings — copy them from the dashboard.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="control-flow">2. Control flow &amp; core steps</h2>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Pipedream</th><th>n8n node</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>If/else</strong> control flow (<code>props._controlFlow.ifelse</code>, <code>deployments[depId].steps</code>)</td><td><code>If</code> v2.2</td><td>Nested else-if chains are supported. Rules that cannot be parsed still become an <code>If</code> node, with a placeholder condition and an explicit review note.</td></tr>
+            <tr><td><strong>Switch</strong> control flow (<code>props._controlFlow.switch</code>)</td><td><code>Switch</code> v3.2</td><td>One output per case (<code>outputKey</code>) plus an optional fallback output.</td></tr>
+            <tr><td><strong>Parallel</strong> control flow</td><td><code>No Operation</code> placeholder + review note</td><td>Branches are flattened into the main path — rebuild parallel execution by hand.</td></tr>
+            <tr><td><strong>Filter</strong> action</td><td><code>If</code></td><td>Operator mapped from <code>condition</code> / <code>op</code>.</td></tr>
+            <tr><td><strong>Delay</strong> action / <code>$.flow.delay</code></td><td><code>Wait</code></td><td>Wait node in n8n can resume after a time; long waits need a production webhook/trigger setup to resume reliably.</td></tr>
+            <tr><td><strong>End workflow</strong> action / <code>$.flow.exit</code></td><td><code>No Operation</code> end node (and <code>$.flow.exit</code> in Code returns no items)</td><td>Stops that branch only.</td></tr>
+            <tr><td><strong>Return HTTP response</strong> / <code>$.respond</code></td><td><code>Respond to Webhook</code> v1.1</td><td>The Webhook trigger's response mode switches to <code>responseNode</code>.</td></tr>
+            <tr><td><strong>Disabled</strong> step or trigger</td><td>Skipped</td><td>Listed in the report and in <code>CHECKLIST.md</code> so nothing vanishes.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="code">3. Node.js code steps — the compatibility shim</h2>
+      <p>Pipedream code steps use helpers that don't exist in n8n's Code node. The converter prepends a generated preamble to <code>Code</code> nodes (n8n Code node v2) that provides the following, so most code steps run unchanged:</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Pipedream helper</th><th>After the shim</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>steps.&lt;ns&gt;.$return_value</code>, <code>steps.&lt;ns&gt;.&lt;export&gt;</code></td><td>Reads the matching n8n node via <code>$('Node Name').first().json</code></td></tr>
+            <tr><td><code>steps.trigger.event</code></td><td>Rebuilt as <code>{ method, path, query, headers, body, url }</code> from the Webhook output</td></tr>
+            <tr><td><code>$.export(name, value)</code></td><td>Collected into the returned JSON item</td></tr>
+            <tr><td><code>$.flow.exit(reason)</code></td><td>Returns <code>[]</code> — stops that branch</td></tr>
+            <tr><td><code>$.respond({ status, headers, body })</code></td><td>Stored as <code>__pd_response</code> and returned to the <code>Respond to Webhook</code> node</td></tr>
+            <tr><td><code>@pipedream/platform</code> <code>axios($, config)</code></td><td><code>fetch</code>-based shim (<code>__pdAxios</code>; supports <code>method</code>, <code>url</code>, <code>params</code>, <code>headers</code>, <code>data</code>, <code>returnResponse</code>)</td></tr>
+            <tr><td><code>this.&lt;prop&gt;</code></td><td><code>__pdProps.&lt;prop&gt;</code> (from the step's configured props; <code>&lt;redacted&gt;</code> stays a placeholder)</td></tr>
+            <tr><td><code>process.env.X</code></td><td><code>$env.X</code> — create the variable in n8n</td></tr>
+            <tr><td><code>import x from "pkg"</code></td><td><code>require("pkg")</code> with a TODO comment (n8n Cloud does not load arbitrary npm packages)</td></tr>
+            <tr><td><code>$.flow.suspend</code> / <code>rerun</code> / <code>trigger</code> / <code>$.files.open</code></td><td>Explicit TODO error explaining the n8n alternative (Wait / Execute Workflow / binary storage)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="actions">4. Top 20 action families → n8n nodes</h2>
+      <p>The converter recognises these registry action families (component keys are matched by pattern, e.g. <code>slack-send-message</code>, <code>google_sheets-append-row</code>, <code>openai-chat</code>):</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>#</th><th>Pipedream action family</th><th>n8n node</th><th>Credential to recreate in n8n</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Slack — send message (<code>slack-*</code>)</td><td><code>Slack</code> — Send Message (v2.2)</td><td>Slack OAuth2 / Access Token</td></tr>
+            <tr><td>2</td><td>Google Sheets — append / update / read / clear</td><td><code>Google Sheets</code> (v4.5)</td><td>Google Sheets OAuth2</td></tr>
+            <tr><td>3</td><td>Gmail — send email (<code>gmail-*</code>)</td><td><code>Gmail</code> — Send Email (v2.1)</td><td>Gmail OAuth2</td></tr>
+            <tr><td>4</td><td>HTTP — get / post / put / patch / delete / head</td><td><code>HTTP Request</code> (v4.2)</td><td>HTTP credential if the Pipedream step used an auth account</td></tr>
+            <tr><td>5</td><td>Airtable (<code>airtable-*</code>)</td><td><code>Airtable</code> — Create Record (v2.1)</td><td>Airtable Personal Access Token</td></tr>
+            <tr><td>6</td><td>OpenAI (<code>openai-*</code>)</td><td><code>OpenAI</code> (LangChain node, v1.8)</td><td>OpenAI API</td></tr>
+            <tr><td>7</td><td>Telegram — send message</td><td><code>Telegram</code> — Send Message (v1.2)</td><td>Telegram API</td></tr>
+            <tr><td>8</td><td>Discord — send message</td><td><code>Discord</code> — Send Message (v2)</td><td>Discord Bot</td></tr>
+            <tr><td>9</td><td>Email — send (SMTP)</td><td><code>Send Email (SMTP)</code> (v2.1)</td><td>SMTP</td></tr>
+            <tr><td>10</td><td>Twilio — send SMS</td><td><code>Twilio</code> — Send SMS (v1)</td><td>Twilio API</td></tr>
+            <tr><td>11</td><td>Google Calendar — create event</td><td><code>Google Calendar</code> (v1.3)</td><td>Google Calendar OAuth2</td></tr>
+            <tr><td>12</td><td>GitHub — create issue</td><td><code>GitHub</code> — Create Issue (v1.1)</td><td>GitHub credential</td></tr>
+            <tr><td>13</td><td>Notion (<code>notion-*</code>)</td><td><code>Notion</code> (v2.2) — review-level: pick the operation</td><td>Notion API</td></tr>
+            <tr><td>14</td><td>Google Drive (<code>google_drive-*</code>)</td><td><code>Google Drive</code> (v3) — review-level</td><td>Google Drive OAuth2</td></tr>
+            <tr><td>15</td><td>HubSpot (<code>hubspot-*</code>)</td><td><code>HubSpot</code> (v2) — review-level</td><td>HubSpot API</td></tr>
+            <tr><td>16</td><td>Shopify (<code>shopify-*</code>)</td><td><code>Shopify</code> (v1) — review-level</td><td>Shopify API</td></tr>
+            <tr><td>17</td><td>MySQL (<code>mysql-*</code>)</td><td><code>MySQL</code> (v2.4) — review-level</td><td>MySQL</td></tr>
+            <tr><td>18</td><td>Postgres (<code>postgres-*</code> / <code>postgresql-*</code>)</td><td><code>Postgres</code> (v2.5) — review-level</td><td>Postgres</td></tr>
+            <tr><td>19</td><td>Return HTTP response / respond</td><td><code>Respond to Webhook</code> (v1.1)</td><td>None</td></tr>
+            <tr><td>20</td><td>Delay / wait</td><td><code>Wait</code> (v1.1)</td><td>None</td></tr>
+            <tr><td>21</td><td>End workflow</td><td><code>No Operation</code> (v1)</td><td>None</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>“Review-level” means the node type is right but the exact operation and field mapping depend on the Pipedream action — open the node and confirm the operation before running it. <strong>Any other registry action</strong> becomes an <code>HTTP Request</code> placeholder with the original props preserved in the node's <code>notes</code> and a TODO in <code>CHECKLIST.md</code>; <strong>an unrecognised step</strong> (no code and no registry key) gets the same placeholder plus a yellow finding. Node versions listed are the ones the converter emits as of 2026-12-22 — n8n upgrades node versions on import when needed.</p>
+
+      <h2 id="python-npm">5. Python, Go, Bash and npm warnings — what they mean and how to fix them</h2>
+
+      <h3>Python steps</h3>
+      <p>Your Python step is not converted to working code. It becomes a <code>Code</code> placeholder that keeps the original Python source in a comment and throws an instruction; the workflow is flagged <strong>RED</strong> and the source is copied into <code>CHECKLIST.md</code>. Your options in n8n:</p>
+      <ul>
+        <li><strong>Rewrite in JavaScript</strong> in a <code>Code</code> node — the most portable route and the one that works on n8n Cloud.</li>
+        <li><strong>Native Python in the Code node</strong> — available from n8n 1.111.0 via task runners and stable as of n8n 2 (the older Pyodide-based Python was removed in n8n 2.0). Native Python supports only <code>_items</code> / <code>_item</code> (not the full set of n8n built-in methods) and uses bracket access (<code>item["json"]["field"]</code>). On n8n Cloud, the Python option does not allow importing Python libraries; on self-hosted, extend the <code>n8nio/runners</code> image and allowlist packages with <code>N8N_RUNNERS_STDLIB_ALLOW</code> / <code>N8N_RUNNERS_EXTERNAL_ALLOW</code>. (<a href="https://docs.n8n.io/build/code-in-n8n/using-the-code-node" target="_blank" rel="noopener">n8n Code node docs</a>)</li>
+        <li><strong>External service</strong> — run the Python anywhere (a container, Lambda, a small API) and call it from n8n with an <code>HTTP Request</code> node.</li>
+      </ul>
+
+      <h3>Go and Bash steps</h3>
+      <p>There is no equivalent code runtime in the n8n Code node. Rewrite the logic as JavaScript, call a service with <code>HTTP Request</code>, or — on self-hosted n8n only — use the <code>Execute Command</code> node to run the script on the host.</p>
+
+      <h3>npm packages (<code>import x from "pkg"</code>)</h3>
+      <p>The converter rewrites the import to <code>require("pkg")</code> with a TODO comment. Whether it runs depends on where n8n runs:</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Where n8n runs</th><th>What works</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>n8n Cloud</strong></td><td>Arbitrary npm modules cannot be imported. Only the <code>crypto</code> Node.js builtin and the <code>moment</code> package are available inside the Code node. Replace the package with a native node (for example the OpenAI node instead of the <code>openai</code> import, HTTP Request instead of <code>axios</code>) or an HTTP Request call.</td></tr>
+            <tr><td><strong>Self-hosted</strong></td><td>Import restrictions can be lifted with <code>NODE_FUNCTION_ALLOW_EXTERNAL</code> (comma-separated packages, from <code>n8n/node_modules</code>) and <code>NODE_FUNCTION_ALLOW_BUILTIN</code> for built-in modules; install the package into n8n's <code>node_modules</code> first. With task runners, put the variables and allowlist (<code>N8N_RUNNERS_EXTERNAL_ALLOW</code>) on the runners instead. (<a href="https://docs.n8n.io/deploy/host-n8n/configure-n8n/basic-configuration/configuration-examples/enable-modules-in-code-node" target="_blank" rel="noopener">Enable modules in Code node</a>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Environment variables and secrets</h3>
+      <ul>
+        <li><code>process.env.X</code> is rewritten to read <code>$env.X</code> — create variable <code>X</code> in n8n's environment or as a workflow variable before running.</li>
+        <li>Every Pipedream secret prop arrives as <code>&lt;redacted&gt;</code>, and every connected account as an <code>authProvisionId</code>. The converter keeps the placeholder and writes the exact list of what to re-enter or reconnect into <code>CHECKLIST.md</code>. Never put secret values into the JSON file.</li>
+      </ul>
+
+      <h2 id="review">Reviewing a converted workflow (5 minutes each)</h2>
+      <ol class="steps-list">
+        <li>
+          <h3>Open CHECKLIST.md first</h3>
+          <p>It lists secrets to re-enter, connected accounts to reconnect, Data Store / File Store gaps, non-JavaScript code steps, npm imports and placeholder conditions — in one place.</p>
+        </li>
+        <li>
+          <h3>Search the imported workflow for placeholders</h3>
+          <p>Nodes titled <em>… (placeholder)</em> or with a TODO in their notes need a decision: keep the HTTP Request and fill in the auth, or replace it with a native node.</p>
+        </li>
+        <li>
+          <h3>Reconnect credentials and set variables</h3>
+          <p>Each native node needs the credential listed in the mapping table; environment variables need to exist before a Code node reads <code>$env</code>.</p>
+        </li>
+        <li>
+          <h3>Run once with sample data</h3>
+          <p>Use the Manual Trigger or the test button in the editor, check both branches of every If/Switch, and compare the output with a real Pipedream execution you remember (event history is not in the export).</p>
+        </li>
+      </ol>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Do I have to rewrite every code step?</summary>
+          <p>No. Node.js code steps become <code>Code</code> nodes with the compatibility shim listed above, so most run with small or no edits. Python, Go and Bash steps are the ones that need manual work — their original source is preserved in the placeholder and in <code>CHECKLIST.md</code>.</p>
+        </details>
+        <details>
+          <summary>What happens to an app action that isn't in the top 20?</summary>
+          <p>It becomes an <code>HTTP Request</code> placeholder with the original configured props copied into the node's notes, plus a TODO. You either call the app's API from that node or swap in the matching n8n node if one exists.</p>
+        </details>
+        <details>
+          <summary>Can I use npm packages in the n8n Code node?</summary>
+          <p>On n8n Cloud, no — only the <code>crypto</code> builtin and <code>moment</code> are available. On self-hosted n8n you can allowlist packages with <code>NODE_FUNCTION_ALLOW_EXTERNAL</code> (and built-ins with <code>NODE_FUNCTION_ALLOW_BUILTIN</code>) after installing them into n8n's <code>node_modules</code>.</p>
+        </details>
+        <details>
+          <summary>How is <code>$.respond</code> handled?</summary>
+          <p>The Webhook trigger is set to <code>responseNode</code> mode and a <code>Respond to Webhook</code> node is appended. The shim stores whatever your code passes to <code>$.respond({ status, headers, body })</code> as <code>__pd_response</code>, which that node returns.</p>
+        </details>
+        <details>
+          <summary>Where do I run this mapping on my own export?</summary>
+          <p>Use the free, 100% in-browser <a href="../index.html#tool">Pipedream → n8n analyzer</a>: it shows the step-by-step mapping preview for every workflow and converts one workflow for free. Convert every workflow with the <a href="../index.html#pricing">$9 / $19 / $29 batch converter</a>.</p>
+        </details>
+      </div>
+
+      <div class="cta-card">
+        <h2>See the mapping for your own workflows — free, in your browser</h2>
+        <p>Drop your <code>project_export-*.zip</code> or workflow JSON. You get a traffic-light difficulty report, the per-step mapping preview, secrets checklist, Python/npm warnings and n8n-ready JSON for the first workflow. Nothing is uploaded.</p>
+        <div class="cta-actions">
+          <a class="primary-btn small" href="../index.html#tool">Open the free analyzer →</a>
+          <a class="ghost-btn" href="../index.html#pricing">See what the full batch includes</a>
+        </div>
+        <div class="tier-row">
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10" target="_blank" rel="noopener">1–10 workflows · $9 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50" target="_blank" rel="noopener">11–50 workflows · $19 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited" target="_blank" rel="noopener">Unlimited workflows · $29 →</a>
+        </div>
+        <p class="fineprint">Instant checkout on Gumroad; your receipt contains the unlock code. Processing stays 100% in your browser. Independent tool — not affiliated with Pipedream, Workday, or n8n.</p>
+      </div>
+
+      <nav class="prev-next" aria-label="Related guides">
+        <a href="export-pipedream-free-plan.html"><span class="lbl">Previous guide</span><span class="ttl">Export on Free &amp; Basic plans</span></a>
+        <a href="datastore-to-n8n-data-table.html"><span class="lbl">Previous guide</span><span class="ttl">Data Store &amp; File Store → n8n Data Tables</span></a>
+        <a href="../index.html#tool"><span class="lbl">Free tool</span><span class="ttl">Analyze your export in the browser</span></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Pipedream → n8n Migration Kit</strong> — independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    <p class="fineprint">Mapping facts follow the converter in assets/engine.js and n8n's public docs (Code node, Enable modules in Code node, Data tables), read on 2026-12-22. Node versions and credentials must be confirmed in your n8n instance. Generated n8n JSON must be reviewed and tested before production use.</p>
+  </div>
+</footer>
+</body>
+</html>

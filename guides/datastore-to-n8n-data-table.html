@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipedream Data Store &amp; File Store → n8n Data Tables: Migration Guide</title>
+<meta name="description" content="Pipedream's export never includes Data Store records or File Store files (deleted 2027-04-30). Export them, convert to CSV, and rebuild in n8n Data Tables.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html">
+<meta property="og:title" content="Pipedream Data Store &amp; File Store → n8n Data Tables: Migration Guide">
+<meta property="og:description" content="The export ZIP never contains Data Store records or File Store files. Step-by-step: inventory, export, CSV, import into n8n Data Tables, rewrite the code calls — plus a checklist.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html">
+<meta property="og:site_name" content="Pipedream → n8n Migration Kit">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pipedream Data Store &amp; File Store → n8n Data Tables: Migration Guide">
+<meta name="twitter:description" content="Data Store records and File Store files are never in the Pipedream export — and are deleted 2027-04-30. How to move them into n8n Data Tables, step by step.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M16 40V24h9.5c5 0 8 2.6 8 7s-3 7-8 7H22v2zm6-8h3c2 0 3-.9 3-2.5S27 27 25 27h-3z' fill='%23f472b6'/%3E%3Cpath d='M40 24v16h9' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Pipedream Data Store & File Store → n8n Data Tables: Migration Guide","description":"Pipedream's export never includes Data Store records or File Store files. How to export them, reshape to CSV and rebuild them in n8n Data Tables, with a checklist.","datePublished":"2026-12-22","dateModified":"2026-12-22","mainEntityOfPage":"https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html","author":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"},"publisher":{"@type":"Organization","name":"Pipedream → n8n Migration Kit"}}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../index.html" aria-label="Pipedream to n8n Migration Kit home">
+      <span class="brand-mark" aria-hidden="true">⇄</span>
+      <span class="brand-text">Pipedream <span class="arrow">→</span> n8n <span class="brand-sub">Migration Kit</span></span>
+    </a>
+    <nav class="topnav" aria-label="Site">
+      <a href="../index.html#tool">Analyzer</a>
+      <a href="../index.html#guides">Guides</a>
+      <a href="../index.html#pricing">Full batch</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero guide-hero">
+    <div class="wrap">
+      <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#guides">Guides</a> / Data Store &amp; File Store → n8n</p>
+      <p class="eyebrow">Pipedream Workflows data guide · updated 2026-12-22</p>
+      <h1>Pipedream Data Store &amp; File Store are <span class="hl">not in the export</span> — moving them into n8n Data Tables</h1>
+      <p class="lede">Pipedream's export ZIP holds workflow structure, steps, code and configured props — and nothing else. Data Store records, File Store files, event history and environment variables are left out, and all Workflows data is permanently deleted on <strong>2027-04-30</strong>. This is the step-by-step way to get that data out and rebuild it in n8n, with a checklist you can work through.</p>
+      <ul class="badges" aria-label="Guide facts">
+        <li>🗄️ Data Store records: not in export</li>
+        <li>📁 File Store files: download separately</li>
+        <li>🗑️ Deleted 2027-04-30</li>
+        <li>🧱 n8n Data Tables: 200 MiB default per instance</li>
+      </ul>
+      <p class="disclaimer-line">Independent guide. Not affiliated with Pipedream, Workday, or n8n. Pipedream, Workday and n8n are trademarks of their respective owners.</p>
+    </div>
+  </section>
+
+  <section class="wrap guide">
+    <div class="guide-body">
+
+      <h2 id="short-version">The short version</h2>
+      <div class="callout warn">
+        <p class="callout-title">Your export ZIP is missing the state your workflows depend on</p>
+        <ul>
+          <li>The export contains <strong>no Data Store records, no File Store files, no event history and no environment variables</strong> (<a href="https://pipedream.com/docs/workflows/export-workflows" target="_blank" rel="noopener">Pipedream Export Workflows docs</a>).</li>
+          <li>The same goes for secret prop values, connected accounts (only an <code>authProvisionId</code> is exported) and the code of private multi-file components.</li>
+          <li>Pipedream deletes <strong>all Workflows data on 2027-04-30</strong>, including connected-account credentials and OAuth tokens. The export tool is documented to work until then; Zapier's guide names <strong>2027-03-31</strong> as the cutoff.</li>
+          <li>Data Stores are key-value stores (<code>this.dataStore.get / set</code> in Node.js code, or the pre-built Data Stores actions). Their closest natural home in n8n is the <strong>Data Table</strong> node, or a real database such as Postgres/MySQL if the data is large or queried heavily.</li>
+        </ul>
+      </div>
+
+      <h2 id="whats-missing">What the export leaves out — and where each piece goes in n8n</h2>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Pipedream data</th><th>In the export ZIP?</th><th>Destination in n8n</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Workflow structure, triggers, steps, code, control flow, plain props</td><td>Yes</td><td>Converted to n8n JSON by the <a href="../index.html#tool">free analyzer</a></td></tr>
+            <tr><td><strong>Data Store records</strong> (keys, values, TTL)</td><td>No</td><td>n8n Data Table (<code>Data Table</code> node + Data tables tab) or Postgres / MySQL</td></tr>
+            <tr><td><strong>File Store files</strong></td><td>No</td><td>n8n binary data in workflow items, or S3 / Google Drive / Dropbox via their nodes</td></tr>
+            <tr><td>Environment variables</td><td>No</td><td>n8n variables (<code>$env</code>) or credentials</td></tr>
+            <tr><td>Secret props and connected accounts</td><td>No — <code>&lt;redacted&gt;</code> and an <code>authProvisionId</code> only</td><td>Re-enter as n8n credentials</td></tr>
+            <tr><td>Event history</td><td>No</td><td>Not migrated — copy a few real input/output pairs for comparison if you need them</td></tr>
+            <tr><td>Private multi-file component source</td><td>No — component key only</td><td>Copy the source by hand from the dashboard</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="why-datastore-matters">Why Data Store matters after migration</h2>
+      <p>A Data Store is usually the memory of a workflow: a pagination cursor, the IDs already processed (dedupe), a running counter, a cache with TTL, a rate-limit timestamp. If you rebuild the workflow in n8n without that state, the first run either reprocesses everything or skips everything — quietly.</p>
+      <p>Pipedream's <a href="https://pipedream.com/docs/workflows/building-workflows/code/nodejs/using-data-stores/" target="_blank" rel="noopener">Using Data Stores</a> docs describe the API your code steps may use. All of these calls are asynchronous and appear in your exported code as-is:</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr><th>Pipedream call</th><th>What it does</th><th>n8n replacement</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>await this.dataStore.get(key)</code></td><td>Read one value</td><td><code>Data Table</code> node: Row → Get (filter on <code>key</code>)</td></tr>
+            <tr><td><code>await this.dataStore.set(key, value, { ttl })</code></td><td>Write/overwrite a value, optional TTL in seconds</td><td><code>Data Table</code> node: Row → Upsert (or Insert); TTL → see Step 5</td></tr>
+            <tr><td><code>await this.dataStore.has(key)</code></td><td>Does the key exist?</td><td><code>Data Table</code> node: Row → If Row Exists / If Row Does Not Exist</td></tr>
+            <tr><td><code>await this.dataStore.keys()</code></td><td>List all keys</td><td><code>Data Table</code> node: Row → Get with Return All</td></tr>
+            <tr><td><code>await this.dataStore.delete(key)</code> / <code>.clear()</code></td><td>Delete one / all records</td><td><code>Data Table</code> node: Row → Delete</td></tr>
+            <tr><td><code>for await (const [k, v] of this.dataStore)</code></td><td>Iterate every record</td><td><code>Data Table</code> node: Row → Get (Return All)</td></tr>
+            <tr><td>Data Stores pre-built actions (Add or update a single record, Add or update multiple records, Get record, Update record expiration, Delete a single record)</td><td>No-code versions of the above</td><td>Same Data Table node — the analyzer flags these steps as unmapped placeholders to rebuild by hand</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Data Store values can be any JSON-serializable type (strings, objects, arrays, dates, integers, floats) — but not functions, classes, sets or maps. Operations are not atomic, and stores are Brotli-compressed at rest; plan limits (number of stores, keys, storage) live in your workspace usage dashboard.</p>
+
+      <h2 id="step-1-inventory">Step 1 — Find every store your workflows use</h2>
+      <ol class="steps-list">
+        <li>
+          <h3>Run the export through the free analyzer</h3>
+          <p>Drop your <code>project_export-*.zip</code> (or the single workflow JSON files) into the <a href="../index.html#tool">free analyzer</a>. For each workflow it scans the code and configured props and prints explicit gap warnings such as <em>Data Store used in step X</em> and <em>File Store used in step Y</em>, and copies them into the generated <code>CHECKLIST.md</code>.</p>
+        </li>
+        <li>
+          <h3>Grep the raw export yourself as well</h3>
+          <p>The analyzer is a safety net, not a replacement. In your unzipped export folder, search every workflow JSON for these tokens:</p>
+          <div class="table-wrap">
+            <table class="map-table">
+              <thead><tr><th>Search for</th><th>Means</th></tr></thead>
+              <tbody>
+                <tr><td><code>"type": "data_store"</code> / <code>dataStore</code> / <code>data_store</code></td><td>A Data Store prop or Data Stores action</td></tr>
+                <tr><td><code>this.dataStore</code>, <code>dataStore\.</code></td><td>Code step reading/writing a Data Store</td></tr>
+                <tr><td><code>$.service.db</code></td><td>Pipedream's per-step scratch key-value DB (system-managed, exported as <code>&lt;redacted&gt;</code>)</td></tr>
+                <tr><td><code>$.files</code>, <code>file_store</code>, <code>FileStore</code></td><td>File Store access from code (or a File Store prop)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>
+          <h3>List the stores and files in the Pipedream dashboard</h3>
+          <p>Open the <strong>Data Stores</strong> dashboard and the project's <strong>File Store</strong> (left navigation in the project). Write down, per store: its name, the workflows that touch it, and roughly how many keys/records it holds. For the File Store: every file path and size.</p>
+        </li>
+      </ol>
+
+      <h2 id="step-2-export">Step 2 — Get the records out of Pipedream</h2>
+      <p>Pipedream says plainly: <em>download any data you need separately</em> — Data Store contents and File Store files are not in the export ZIP. Do this <strong>now</strong>: Workflows were deprecated on 2026-12-17 and all Workflows data is deleted 2027-04-30.</p>
+
+      <h3>Data Store — small stores: the dashboard</h3>
+      <p>The Data Stores dashboard lets you view and edit records manually (open the store, click the record). For a handful of keys this is the fastest route: copy the values into a spreadsheet or a text file. Check that objects and arrays are copied as valid JSON.</p>
+
+      <h3>Data Store — code step: dump every record as JSON</h3>
+      <p>Pipedream's docs show an async iterator for reading the whole store. As a code step (Node.js) inside a workflow that has a <code>dataStore</code> prop, this returns every key/value pair as a single JSON object you can copy from the step's output or send on to an HTTP destination:</p>
+      <pre><code>export default defineComponent({
+  props: { dataStore: { type: "data_store" } },
+  async run({ $ }) {
+    const out = {};
+    for await (const [k, v] of this.dataStore) out[k] = v;
+    return out;
+  },
+});</code></pre>
+      <p>Pipedream's Data Stores docs also include a ready-made <em>Exporting data to an external service</em> Node.js action that POSTs records in chunks to an HTTP endpoint. Its default deletes each key after exporting — <strong>run it once with <code>shouldDeleteKeys: false</code></strong>, check the destination, and only then consider a second pass. For large stores the docs advise raising the workflow's memory/timeout (e.g. 512 MB and 60 s) and running the step repeatedly until everything is exported.</p>
+      <div class="callout warn">
+        <p class="callout-title">If the Pipedream workflow builder no longer runs your dump step</p>
+        <p>Workflows went offline on 2026-12-04 and were deprecated on 2026-12-17. If your workspace cannot execute a code step anymore, use the Data Stores dashboard to read and copy records while it is still reachable, and contact Pipedream support if the dashboard or API returns errors. Do not count on the data existing after 2027-04-30.</p>
+      </div>
+
+      <h3>File Store — download files directly</h3>
+      <p>Pipedream's <a href="https://pipedream.com/docs/workflows/data-management/file-stores" target="_blank" rel="noopener">File Stores docs</a> say File Store files can be downloaded directly: open the project → <strong>File Store</strong> in the left navigation, then use the file's three-dot menu. (From code, <code>$.files.dir()</code> lists paths and <code>$.files.open('path').toUrl()</code> returns a URL.) File Stores are scoped to a project, so check every project.</p>
+
+      <h3>Also record before you forget</h3>
+      <ul>
+        <li><strong>TTL semantics</strong> — which keys had an expiry (the set call's third argument, e.g. <code>{ ttl: 3600 }</code>), and whether the expiry mattered.</li>
+        <li><strong>Environment variables</strong> that were not secret props (they are not exported).</li>
+        <li><strong>Connected accounts</strong> the steps used — you will reconnect each in n8n.</li>
+      </ul>
+
+      <h2 id="step-3-csv">Step 3 — Shape the records into CSV</h2>
+      <p>n8n's Data tables tab imports CSV directly (it builds the columns and rows from the file). A shape that survives objects and arrays is two or three columns, with the value kept as JSON text:</p>
+      <pre><code>key,value_json,ttl_seconds
+last_cursor,"{""page"":3,""since"":""2026-12-01""}",
+slack_channel_map,"{""ops"":""C0123ABCD"",""sales"":""C0456EFGH""}",
+rate_limit_until,"""2026-12-22T09:00:00Z""",3600</code></pre>
+      <ul>
+        <li>Quote every value with double quotes and double any quotes inside it — that is what keeps a JSON object intact in one cell.</li>
+        <li>If you already know the fields you query on, consider splitting the hot fields into real columns (for example <code>key</code>, <code>page</code>, <code>since</code>) — n8n Data Table filters run against columns.</li>
+        <li>If the store was a plain <code>key</code> → single value map, keep <code>value_json</code> as the string or JSON text; the workflow can parse it in a Code node with <code>JSON.parse()</code>.</li>
+        <li>If a TTL was in use, keep it: Data Tables do not expire rows on their own (see Step 5).</li>
+      </ul>
+
+      <h2 id="step-4-import">Step 4 — Import into n8n Data Tables (or a database)</h2>
+      <ol class="steps-list">
+        <li>
+          <h3>Create the table from CSV</h3>
+          <p>In your n8n project, open the <strong>Data tables</strong> tab → <em>Create Data table</em> → <strong>Import CSV</strong>. n8n creates the column structure from the header row and populates the rows. Rename or reorder columns in the table view if needed. (<a href="https://docs.n8n.io/build/work-with-data/data-tables" target="_blank" rel="noopener">n8n Data tables docs</a>)</p>
+        </li>
+        <li>
+          <h3>Check row counts and types</h3>
+          <p>Compare the row count against the Pipedream store (minus any keys you deliberately skipped). Open a few rows and confirm the JSON strings arrived intact — a broken quote turns an object into a truncated cell.</p>
+        </li>
+        <li>
+          <h3>Know the limits before you commit</h3>
+          <div class="table-wrap">
+            <table class="map-table">
+              <thead><tr><th>Limit</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Total storage across all data tables</td><td><strong>200 MiB</strong> per instance by default (self-hosted: change with <code>N8N_DATA_TABLES_MAX_SIZE_BYTES</code>)</td></tr>
+                <tr><td>Warning</td><td>Shown at 80% of the limit; at the limit, manual additions are disabled and workflow insert/update calls fail</td></tr>
+                <tr><td>Scope</td><td>Each data table belongs to one project; the Data Table node only accepts tables from the workflow's own project</td></tr>
+                <tr><td>Code node access</td><td>Not supported — a Code node cannot read or write data tables directly; use the Data Table node</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </li>
+        <li>
+          <h3>Big store? Use a real database instead</h3>
+          <p>For large or heavily queried data (or if you already run Postgres/MySQL), the n8n <strong>Postgres</strong> or <strong>MySQL</strong> node is the better fit. Load the CSV into a table there and use the same Get/Upsert/Delete pattern. n8n also exposes a DataTable API (<code>/api/v1/data-tables</code> and <code>/api/v1/data-tables/{id}/rows</code>, with <code>X-N8N-API-KEY</code>) if you prefer to load rows with a script or an HTTP Request node.</p>
+        </li>
+      </ol>
+
+      <h2 id="step-5-rewrite">Step 5 — Rebuild the Data Store calls in n8n</h2>
+      <p>Pipedream Data Store access was one line inside a code step. In n8n, the Data Table node sits before or after the Code node instead — the Code node does not get direct table access. The pattern for each call:</p>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead><tr><th>Before (Pipedream code)</th><th>After (n8n nodes)</th></tr></thead>
+          <tbody>
+            <tr><td><code>const v = await this.dataStore.get(key)</code></td><td><code>Data Table</code> (Row → Get, filter <code>key</code> equals your key) → your Code node reads <code>$('Data Table').first().json.value_json</code></td></tr>
+            <tr><td><code>await this.dataStore.set(key, value)</code></td><td>Code node outputs <code>{ key, value_json }</code> → <code>Data Table</code> (Row → Upsert, matching on <code>key</code>)</td></tr>
+            <tr><td><code>if (await this.dataStore.has(key)) …</code></td><td><code>Data Table</code> (Row → If Row Exists) → branches</td></tr>
+            <tr><td><code>await this.dataStore.delete(key)</code></td><td><code>Data Table</code> (Row → Delete, filter on <code>key</code>)</td></tr>
+            <tr><td><code>for await (const [k,v] of this.dataStore)</code></td><td><code>Data Table</code> (Row → Get, Return All) → Code node loops over items</td></tr>
+            <tr><td><code>this.dataStore.set(k, v, { ttl: 3600 })</code></td><td>Add an <code>expires_at</code> column when you upsert; a scheduled workflow runs Row → Delete where <code>expires_at</code> is before now (Data Tables do not expire rows by themselves)</td></tr>
+            <tr><td><code>$.service.db</code> (per-step scratch store)</td><td>Workflow static data in the Code node (<code>getWorkflowStaticData</code>), or a Data Table row keyed by workflow + step</td></tr>
+            <tr><td>File Store: <code>$.files.open(path)</code>, <code>$.files.dir()</code></td><td>Attach the file as n8n binary data in the workflow (e.g. download it with an HTTP Request node or read it locally), or keep it in S3 / Google Drive / Dropbox and use the matching node</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout good">
+        <p class="callout-title">Migration trick: start read-only</p>
+        <p>Run the rebuilt workflow once in a test destination with a copy of the data. Compare what it would have read and written against one real execution you remember (or an event-history record you copied). Only then let the Data Table writes run for real.</p>
+      </div>
+
+      <h2 id="checklist">Data Store &amp; File Store migration checklist</h2>
+      <ul class="checklist">
+        <li>Exported every workflow (ZIP, REST API JSON, or manual copy) and kept it somewhere safe.</li>
+        <li>Ran the export through the <a href="../index.html#tool">free analyzer</a> and read the Data Store / File Store / Python / npm / secrets warnings.</li>
+        <li>Grepped the export for <code>data_store</code>, <code>this.dataStore</code>, <code>$.service.db</code>, <code>$.files</code> — nothing missed.</li>
+        <li>Listed every Data Store with its name, workflows and key count.</li>
+        <li>Exported each store's records (dashboard copy, dump code step, or chunked HTTP export with <code>shouldDeleteKeys: false</code>).</li>
+        <li>Downloaded every File Store file from every project that had one.</li>
+        <li>Noted TTLs, environment variables and connected accounts.</li>
+        <li>Reshaped records to CSV (<code>key,value_json,ttl_seconds</code>), values valid JSON.</li>
+        <li>Decided n8n Data Tables vs Postgres/MySQL (size, query pattern, 200 MiB default limit).</li>
+        <li>Created the table and imported the CSV; row count and JSON values verified.</li>
+        <li>Replaced <code>get</code> / <code>set</code> / <code>has</code> / <code>delete</code> / iteration calls with Data Table nodes (or SQL).</li>
+        <li>Added an expiry-cleanup workflow if TTL was used; replaced <code>$.service.db</code> scratch state.</li>
+        <li>Replaced File Store reads/writes with binary data or external storage nodes.</li>
+        <li>Re-entered secrets, environment variables and credentials; test-run the workflow and compared output.</li>
+        <li>Done before <strong>2027-03-31</strong>; Pipedream deletes Workflows data <strong>2027-04-30</strong>.</li>
+      </ul>
+
+      <h2 id="faq">FAQ</h2>
+      <div class="faq">
+        <details>
+          <summary>Is Data Store really not in the export ZIP?</summary>
+          <p>Correct. Pipedream's Export Workflows docs list what's not in the export: secret prop values, connected accounts, environment variables, event history, data stores and File Store files, and private multi-file component code. The archive describes workflow structure and configuration only.</p>
+        </details>
+        <details>
+          <summary>Can I export a Data Store with a single click?</summary>
+          <p>There is no dated export button for Data Stores in the export flow. Pipedream's Data Stores docs describe viewing/editing records in the Data Stores dashboard and a Node.js export action that POSTs records in chunks to an external endpoint. Small stores are often fastest to copy from the dashboard.</p>
+        </details>
+        <details>
+          <summary>What replaces a Data Store TTL in n8n?</summary>
+          <p>Nothing automatic. Add an <code>expires_at</code> column when you write a row and run a scheduled workflow that deletes rows whose <code>expires_at</code> is in the past. If you need TTL at the storage layer, a database (Postgres/MySQL/Redis) is the better fit.</p>
+        </details>
+        <details>
+          <summary>My Data Store is small — can I just use the Code node alone?</summary>
+          <p>n8n's Code node cannot access Data Tables directly. You can keep a tiny bit of state in workflow static data via <code>getWorkflowStaticData</code>, or use the Data Table node — which is the equivalent of the Data Store's get/set calls.</p>
+        </details>
+        <details>
+          <summary>Where do File Store files go?</summary>
+          <p>Either into n8n binary data in the workflow (files travel between nodes as binary items) or into external storage — S3, Google Drive, Dropbox and similar nodes. Download your files from Pipedream's File Store dashboard first; they are not in the export.</p>
+        </details>
+        <details>
+          <summary>Where do I convert the workflows themselves?</summary>
+          <p>Use the free, 100% in-browser <a href="../index.html#tool">Pipedream → n8n analyzer</a>. It flags every Data Store and File Store gap it finds. Full-batch conversion of all workflows is the <a href="../index.html#pricing">$9 / $19 / $29 batch converter</a>.</p>
+        </details>
+      </div>
+
+      <div class="cta-card">
+        <h2>See exactly which steps use a Data Store before you migrate</h2>
+        <p>Drop your <code>project_export-*.zip</code> or workflow JSON into the free analyzer. It lists Data Store and File Store usage per step, the secrets checklist and a mapping preview — all in your browser, nothing uploaded.</p>
+        <div class="cta-actions">
+          <a class="primary-btn small" href="../index.html#tool">Open the free analyzer →</a>
+          <a class="ghost-btn" href="../index.html#pricing">See what the full batch includes</a>
+        </div>
+        <div class="tier-row">
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10" target="_blank" rel="noopener">1–10 workflows · $9 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50" target="_blank" rel="noopener">11–50 workflows · $19 →</a>
+          <a class="primary-btn small" href="https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited" target="_blank" rel="noopener">Unlimited workflows · $29 →</a>
+        </div>
+        <p class="fineprint">Instant checkout on Gumroad; your receipt contains the unlock code. Processing stays 100% in your browser. Independent tool — not affiliated with Pipedream, Workday, or n8n.</p>
+      </div>
+
+      <nav class="prev-next" aria-label="Related guides">
+        <a href="export-pipedream-free-plan.html"><span class="lbl">Previous guide</span><span class="ttl">Export on Free &amp; Basic plans</span></a>
+        <a href="pipedream-to-n8n-step-mapping.html"><span class="lbl">Next guide</span><span class="ttl">Pipedream → n8n step mapping table</span></a>
+        <a href="../index.html#tool"><span class="lbl">Free tool</span><span class="ttl">Analyze your export in the browser</span></a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><strong>Pipedream → n8n Migration Kit</strong> — independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    <p class="fineprint">Facts referenced from Pipedream's docs (export-workflows, data-stores, file-stores, nodejs using-data-stores) and n8n's docs (Data tables, Data Table node, DataTable API), read on 2026-12-22. Verify current terms on pipedream.com and docs.n8n.io. Generated n8n JSON must be reviewed and tested before production use.</p>
+  </div>
+</footer>
+</body>
+</html>

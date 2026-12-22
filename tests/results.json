@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T08:53:42.451761+00:00",
-  "total": 179,
-  "passed": 179,
+  "generated_at": "2026-12-22T13:33:32.711470+00:00",
+  "total": 234,
+  "passed": 234,
   "failed": 0,
   "failures": [],
   "results": [
@@ -541,7 +541,22 @@
       "detail": ""
     },
     {
-      "name": "page: gumroad store link present",
+      "name": "page: gumroad link present (pipedream-to-n8n-batch-1-10)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: gumroad link present (pipedream-to-n8n-batch-11-50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: gumroad link present (pipedream-to-n8n-unlimited)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page: temporary 'being published' text removed",
       "ok": true,
       "detail": ""
     },
@@ -889,6 +904,266 @@
       "name": "offline: demo shows Data Store gap",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "index: links to guides/export-pipedream-free-plan.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index: links to guides/datastore-to-n8n-data-table.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index: links to guides/pipedream-to-n8n-step-mapping.html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index: canonical link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "index: og:url matches canonical",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: title",
+      "ok": true,
+      "detail": "Pipedream Export on Free & Basic Plans: 3 Ways Out Before 2027"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: meta description (50-170 chars)",
+      "ok": true,
+      "detail": "len=145"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: canonical URL",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: Open Graph tags complete",
+      "ok": true,
+      "detail": "{'og:title': 'Pipedream Export on Free & Basic Plans: 3 Ways Out Before 2027', 'og:description': 'Why the official Pipedream Export button can fail without a File Store — and the REST API, GitHub Sync and manual routes that still work, with the 2027 deadlines.', 'og:type': 'article', 'og:url': 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html'}"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: og:url matches canonical",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: valid JSON-LD Article",
+      "ok": true,
+      "detail": "{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Pipedream Export on Free & Basic Plans: 3 Ways Out B"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: non-affiliation disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: free tool link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-11-50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: links to the other two guides",
+      "ok": true,
+      "detail": "['datastore-to-n8n-data-table.html', 'pipedream-to-n8n-step-mapping.html']"
+    },
+    {
+      "name": "guide guides/export-pipedream-free-plan.html: substantial content",
+      "ok": true,
+      "detail": "len=11211"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: title",
+      "ok": true,
+      "detail": "Pipedream Data Store & File Store → n8n Data Tables: Migration Guide"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: meta description (50-170 chars)",
+      "ok": true,
+      "detail": "len=155"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: canonical URL",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: Open Graph tags complete",
+      "ok": true,
+      "detail": "{'og:title': 'Pipedream Data Store & File Store → n8n Data Tables: Migration Guide', 'og:description': 'The export ZIP never contains Data Store records or File Store files. Step-by-step: inventory, export, CSV, import into n8n Data Tables, rewrite the code calls — plus a checklist.', 'og:type': 'article', 'og:url': 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html'}"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: og:url matches canonical",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: valid JSON-LD Article",
+      "ok": true,
+      "detail": "{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Pipedream Data Store & File Store → n8n Data Tables:"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: non-affiliation disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: free tool link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-11-50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: links to the other two guides",
+      "ok": true,
+      "detail": "['export-pipedream-free-plan.html', 'pipedream-to-n8n-step-mapping.html']"
+    },
+    {
+      "name": "guide guides/datastore-to-n8n-data-table.html: substantial content",
+      "ok": true,
+      "detail": "len=14993"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: HTTP 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: title",
+      "ok": true,
+      "detail": "Pipedream → n8n Step Mapping: Triggers, Code & Top 20 Actions"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: meta description (50-170 chars)",
+      "ok": true,
+      "detail": "len=149"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: canonical URL",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: Open Graph tags complete",
+      "ok": true,
+      "detail": "{'og:title': 'Pipedream → n8n Step Mapping: Triggers, Code & Top 20 Actions', 'og:description': 'Full mapping table for migrating Pipedream Workflows to n8n: HTTP/Timer/Form/source triggers, If/Switch/Filter/Delay, Code shims, the top 20 action families — and how to handle Python and npm warnings.', 'og:type': 'article', 'og:url': 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html'}"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: og:url matches canonical",
+      "ok": true,
+      "detail": "https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: valid JSON-LD Article",
+      "ok": true,
+      "detail": "{'@context': 'https://schema.org', '@type': 'Article', 'headline': 'Pipedream → n8n Step Mapping: Triggers, Code & Top 2"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: non-affiliation disclaimer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: free tool link present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-11-50)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: links to the other two guides",
+      "ok": true,
+      "detail": "['export-pipedream-free-plan.html', 'datastore-to-n8n-data-table.html']"
+    },
+    {
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: substantial content",
+      "ok": true,
+      "detail": "len=12769"
+    },
+    {
+      "name": "links: 0 broken local links/anchors across index + 3 guides (66 local links)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "links: no insecure http:// external links",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sitemap.xml: lists main + 3 guide URLs (4 total)",
+      "ok": true,
+      "detail": "['https://tehygh-hue.github.io/pipedream-to-n8n/', 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html', 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html', 'https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html']"
+    },
+    {
+      "name": "sitemap.xml: every URL maps to a local file",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "robots.txt: allows crawling and points to sitemap",
+      "ok": true,
+      "detail": "User-agent: *\nAllow: /\n\nSitemap: https://tehygh-hue.github.io/pipedream-to-n8n/sitemap.xml"
     },
     {
       "name": "no page JS errors",

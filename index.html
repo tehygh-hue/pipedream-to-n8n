@@ -9,6 +9,12 @@
 <meta property="og:title" content="Pipedream → n8n Migration Kit (free, browser-only)">
 <meta property="og:description" content="Analyze a Pipedream Workflows export ZIP in your browser: difficulty report, secrets/OAuth checklist, Data Store &amp; File Store gap warnings, and n8n JSON conversion.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://tehygh-hue.github.io/pipedream-to-n8n/">
+<meta property="og:site_name" content="Pipedream → n8n Migration Kit">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Pipedream → n8n Migration Kit (free, browser-only)">
+<meta name="twitter:description" content="Analyze a Pipedream Workflows export ZIP in your browser: difficulty report, secrets/OAuth checklist, Data Store &amp; File Store gap warnings, and n8n JSON conversion.">
+<link rel="canonical" href="https://tehygh-hue.github.io/pipedream-to-n8n/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111827'/%3E%3Cpath d='M16 40V24h9.5c5 0 8 2.6 8 7s-3 7-8 7H22v2zm6-8h3c2 0 3-.9 3-2.5S27 27 25 27h-3z' fill='%23f472b6'/%3E%3Cpath d='M40 24v16h9' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -21,6 +27,7 @@
     </a>
     <nav class="topnav" aria-label="Page sections">
       <a href="#tool">Analyzer</a>
+      <a href="#guides">Guides</a>
       <a href="#pricing">Full batch</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -162,11 +169,37 @@
       <p>No. Independent tool, not affiliated with Pipedream, Workday, or n8n. Pipedream, Workday and n8n are trademarks of their respective owners.</p>
     </details>
   </section>
+
+  <section id="guides" class="wrap guides-section" aria-labelledby="guides-heading">
+    <h2 id="guides-heading">Migration guides</h2>
+    <p class="section-sub">Deep dives on the parts of Pipedream Workflows that are hardest to leave: plan limits, missing data, and the step-by-step mapping table.</p>
+    <div class="guides-grid">
+      <a class="guide-card" href="guides/export-pipedream-free-plan.html">
+        <span class="kicker">Export</span>
+        <h3>Pipedream export on Free &amp; Basic plans</h3>
+        <p>Why the Export button can fail without a File Store, and three ways to get your workflow JSON out before the 2027 deadlines.</p>
+        <span class="more">Read the guide →</span>
+      </a>
+      <a class="guide-card" href="guides/datastore-to-n8n-data-table.html">
+        <span class="kicker">Data</span>
+        <h3>Data Store &amp; File Store → n8n Data Tables</h3>
+        <p>What the export leaves out, how to pull the records out of Pipedream, reshape them to CSV and rebuild them in n8n — with a checklist.</p>
+        <span class="more">Read the guide →</span>
+      </a>
+      <a class="guide-card" href="guides/pipedream-to-n8n-step-mapping.html">
+        <span class="kicker">Mapping</span>
+        <h3>Pipedream → n8n step mapping</h3>
+        <p>HTTP/Timer/Form/source triggers, If/Switch/Delay, code shims, the top 20 action families — and fixes for Python and npm warnings.</p>
+        <span class="more">Read the guide →</span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <p><strong>Pipedream → n8n Migration Kit</strong> — independent tool. Not affiliated with Pipedream, Workday, or n8n.</p>
+    <p class="fineprint">Guides: <a href="guides/export-pipedream-free-plan.html">Export on Free &amp; Basic plans</a> · <a href="guides/datastore-to-n8n-data-table.html">Data Store &amp; File Store → n8n Data Tables</a> · <a href="guides/pipedream-to-n8n-step-mapping.html">Step mapping table</a></p>
     <p class="fineprint">Deadlines referenced from Pipedream's public docs: Workflows deprecated 2026-12-17, export tools available until 2027-04-30, Workflows data deleted 2027-04-30. Verify current terms on <a href="https://pipedream.com/docs/workflows" target="_blank" rel="noopener">pipedream.com</a>. Generated n8n JSON must be reviewed and tested before production use.</p>
   </div>
 </footer>
