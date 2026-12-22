@@ -204,3 +204,10 @@
 - `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.
 - Check the actual Gumroad listing link before publishing; the site links to the existing store root `https://tehygh2.gumroad.com`.
 
+## Live deployment check (2026-12-22)
+
+- Repository: https://github.com/tehygh-hue/pipedream-to-n8n (Public, `main`)
+- GitHub Pages: deployed from `main` / root — https://tehygh-hue.github.io/pipedream-to-n8n/
+- HTTP 200 confirmed for `/`, `/index.html`, `/assets/engine.js`, `/assets/app.js`, `/assets/styles.css`, `/samples/project_export-demo.zip`, `/README.md`, `/robots.txt`, `/sitemap.xml`.
+- Live Playwright smoke test against the deployed URL: page title OK; uploaded `project_export-demo.zip` → 6 workflow cards (green 2 / yellow 2 / red 2); external requests = 0; unlock code accepted → full kit ZIP downloaded with 6 n8n workflow JSONs, all valid against the strict validator; no page JS errors.
+
