@@ -1,7 +1,7 @@
 # Verification log — Pipedream → n8n Migration Kit
 
-- Run: 2026-12-22T13:34:34.712740+00:00
-- Result: **234/234 checks passed, 0 failed**
+- Run: 2026-12-24T15:07:28.127777+00:00
+- Result: **230/230 checks passed, 0 failed**
 - Method: Node engine smoke test (`tests/engine_smoke.mjs`) + Playwright headless Chromium against the static site served on localhost (`tests/verify.py`).
 
 ## Sample workflows verified (synthetic Pipedream `workflow.json/2026.01` exports)
@@ -124,9 +124,8 @@
 - ✅ page: privacy badge 100% client-side
 - ✅ page: data/file store mention in FAQ
 - ✅ page: n8n cloud link present
-- ✅ page: gumroad link present (pipedream-to-n8n-batch-1-10)
-- ✅ page: gumroad link present (pipedream-to-n8n-batch-11-50)
-- ✅ page: gumroad link present (pipedream-to-n8n-unlimited)
+- ✅ page: paid waitlist link present
+- ✅ page: no Gumroad links
 - ✅ page: temporary 'being published' text removed
 - ✅ page: zero external requests on load
 - ✅ zip upload: 6 workflow cards
@@ -211,9 +210,8 @@
 - ✅ guide guides/export-pipedream-free-plan.html: valid JSON-LD Article
 - ✅ guide guides/export-pipedream-free-plan.html: non-affiliation disclaimer
 - ✅ guide guides/export-pipedream-free-plan.html: free tool link present
-- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-1-10)
-- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-11-50)
-- ✅ guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/export-pipedream-free-plan.html: waitlist link present
+- ✅ guide guides/export-pipedream-free-plan.html: no Gumroad links
 - ✅ guide guides/export-pipedream-free-plan.html: links to the other two guides
 - ✅ guide guides/export-pipedream-free-plan.html: substantial content
 - ✅ guide guides/datastore-to-n8n-data-table.html: HTTP 200
@@ -225,9 +223,8 @@
 - ✅ guide guides/datastore-to-n8n-data-table.html: valid JSON-LD Article
 - ✅ guide guides/datastore-to-n8n-data-table.html: non-affiliation disclaimer
 - ✅ guide guides/datastore-to-n8n-data-table.html: free tool link present
-- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-1-10)
-- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-11-50)
-- ✅ guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/datastore-to-n8n-data-table.html: waitlist link present
+- ✅ guide guides/datastore-to-n8n-data-table.html: no Gumroad links
 - ✅ guide guides/datastore-to-n8n-data-table.html: links to the other two guides
 - ✅ guide guides/datastore-to-n8n-data-table.html: substantial content
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: HTTP 200
@@ -239,9 +236,8 @@
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: valid JSON-LD Article
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: non-affiliation disclaimer
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: free tool link present
-- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-1-10)
-- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-11-50)
-- ✅ guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-unlimited)
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: waitlist link present
+- ✅ guide guides/pipedream-to-n8n-step-mapping.html: no Gumroad links
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: links to the other two guides
 - ✅ guide guides/pipedream-to-n8n-step-mapping.html: substantial content
 - ✅ links: 0 broken local links/anchors across index + 3 guides (66 local links)
@@ -257,7 +253,7 @@
 - Samples are synthetic exports built from Pipedream's published `workflow.json/2026.01` / `project-export/2026.01` documentation (no Pipedream account was used to produce them, and none was available).
 - No live n8n instance or Docker n8n was run in this environment; import-readiness is validated structurally (schema, node types, unique ids/names, connections, trigger presence, reachability, node-parameter sanity).
 - `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.
-- The page links to the three live Gumroad listings ($9 / $19 / $29, published 2026-12-22); every guide repeats the same three buttons plus the non-affiliation disclaimer and free-tool link.
+- The page links to the paid pack waitlist issue ($9 / $19 / $29; checkout opening soon) — Gumroad links removed 2026-12-25; every guide repeats the waitlist button plus the non-affiliation disclaimer and free-tool link.
 - Guide pages (2026-12-22): after push to `main` the GitHub Pages site returned HTTP 200 for the index, the 3 guide pages, `sitemap.xml`, `robots.txt` and `assets/styles.css`.
 - External pages cited by the guides (Pipedream docs, Zapier guide, n8n docs) were read on 2026-12-22; they are linked, not archived.
 

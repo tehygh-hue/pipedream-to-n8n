@@ -29,6 +29,7 @@ sys.path.insert(0, HERE)
 import n8n_validate  # noqa: E402
 
 RESULTS = []
+WAITLIST_URL = "https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1"
 
 
 def check(name, cond, detail=""):
@@ -129,12 +130,8 @@ def main():
             check("page: privacy badge 100% client-side", "100% client-side" in body_text or "100% in your browser" in body_text)
             check("page: data/file store mention in FAQ", "Data Store" in body_text and "File Store" in body_text)
             check("page: n8n cloud link present", page.locator('a[href="https://n8n.io/cloud/"]').count() >= 1)
-            for _tier_url in (
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10",
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50",
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited",
-            ):
-                check(f"page: gumroad link present ({_tier_url.rsplit('/', 1)[-1]})", page.locator(f'a[href="{_tier_url}"]').count() >= 1)
+            check("page: paid waitlist link present", page.locator(f'a[href="{WAITLIST_URL}"]').count() >= 1)
+            check("page: no Gumroad links", page.locator('a[href*="gumroad.com"]').count() == 0)
             check("page: temporary 'being published' text removed", "being published" not in body_text)
             ext = [u for u in requests_seen if not (u.startswith(base) or u.startswith("data:"))]
             check("page: zero external requests on load", not ext, str(ext))
@@ -329,11 +326,6 @@ def main():
             import xml.etree.ElementTree as ET
 
             SITE = "https://tehygh-hue.github.io/pipedream-to-n8n"
-            TIER_URLS = (
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10",
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50",
-                "https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited",
-            )
             guide_specs = [
                 ("guides/export-pipedream-free-plan.html", "Pipedream Export on Free & Basic Plans"),
                 ("guides/datastore-to-n8n-data-table.html", "Pipedream Data Store & File Store"),
@@ -366,8 +358,8 @@ def main():
                 btxt = page.inner_text("body")
                 check(f"guide {rel}: non-affiliation disclaimer", "Not affiliated with Pipedream, Workday, or n8n" in btxt)
                 check(f"guide {rel}: free tool link present", page.locator('a[href="../index.html#tool"]').count() >= 1)
-                for _tier_url in TIER_URLS:
-                    check(f"guide {rel}: gumroad link ({_tier_url.rsplit('/', 1)[-1]})", page.locator(f'a[href="{_tier_url}"]').count() >= 1)
+                check(f"guide {rel}: waitlist link present", page.locator(f'a[href="{WAITLIST_URL}"]').count() >= 1)
+                check(f"guide {rel}: no Gumroad links", page.locator('a[href*="gumroad.com"]').count() == 0)
                 others = [o[0].split("/")[-1] for o in guide_specs if o[0] != rel]
                 check(f"guide {rel}: links to the other two guides", all(page.locator(f'a[href="{o}"]').count() >= 1 for o in others), str(others))
                 check(f"guide {rel}: substantial content", len(btxt) > 4000, f"len={len(btxt)}")
@@ -478,7 +470,7 @@ def main():
     lines.append("- Samples are synthetic exports built from Pipedream's published `workflow.json/2026.01` / `project-export/2026.01` documentation (no Pipedream account was used to produce them, and none was available).")
     lines.append("- No live n8n instance or Docker n8n was run in this environment; import-readiness is validated structurally (schema, node types, unique ids/names, connections, trigger presence, reachability, node-parameter sanity).")
     lines.append("- `import-to-n8n.mjs` was reviewed and syntax-checked but not executed against a live n8n API.")
-    lines.append("- The page links to the three live Gumroad listings ($9 / $19 / $29, published 2026-12-22); every guide repeats the same three buttons plus the non-affiliation disclaimer and free-tool link.")
+    lines.append("- The page links to the paid pack waitlist issue ($9 / $19 / $29; checkout opening soon) — Gumroad links removed 2026-12-25; every guide repeats the waitlist button plus the non-affiliation disclaimer and free-tool link.")
     lines.append("- Guide pages (2026-12-22): after push to `main` the GitHub Pages site returned HTTP 200 for the index, the 3 guide pages, `sitemap.xml`, `robots.txt` and `assets/styles.css`.")
     lines.append("- External pages cited by the guides (Pipedream docs, Zapier guide, n8n docs) were read on 2026-12-22; they are linked, not archived.")
     lines.append("")

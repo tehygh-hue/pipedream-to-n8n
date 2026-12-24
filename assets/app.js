@@ -161,7 +161,7 @@
       '</div>';
     if (!state.unlocked) {
       html += '<div class="unlock-row">' +
-        '<input type="text" id="unlock-input" placeholder="Unlock code from your Gumroad receipt" aria-label="Unlock code" autocomplete="off">' +
+        '<input type="text" id="unlock-input" placeholder="Unlock code from your receipt" aria-label="Unlock code" autocomplete="off">' +
         '<button type="button" class="ghost-btn" id="unlock-btn">Unlock full batch</button>' +
         '</div>';
     }
@@ -252,7 +252,7 @@
       toast('Full batch unlocked — all workflows ready.');
       renderResults();
     } else {
-      toast('That unlock code does not match. Check your Gumroad receipt.');
+      toast('That unlock code does not match. Check your receipt.');
     }
   }
 

@@ -42,7 +42,7 @@
 >
 > **The two data gaps nobody mentions in a mapping table:** Data Store records and File Store files are never in the export, and they're deleted 2027-04-30 — so they have to be copied out separately and rebuilt (n8n Data Table node or a real DB). Also, on Free/Basic the ZIP export itself can fail because it relies on the File Store (Advanced+) — the REST API (`GET /v1/workflows/{id}?org_id=...`, one request per workflow, no list endpoint) is the fallback.
 >
-> Full disclosure: I got tired of doing this by hand, so I built a free browser-only analyzer/converter for these exports — drop a `project_export-*.zip` or workflow JSON, nothing is uploaded, it shows a per-workflow difficulty report, secrets checklist, Data Store/File Store warnings, mapping preview, and converts one workflow for free (all workflows is a paid Gumroad unlock, $9–$29). No signup: https://tehygh-hue.github.io/pipedream-to-n8n/
+> Full disclosure: I got tired of doing this by hand, so I built a free browser-only analyzer/converter for these exports — drop a `project_export-*.zip` or workflow JSON, nothing is uploaded, it shows a per-workflow difficulty report, secrets checklist, Data Store/File Store warnings, mapping preview, and converts one workflow for free (all workflows is a paid unlock, $9–$29 — checkout opening soon, waitlist: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1). No signup: https://tehygh-hue.github.io/pipedream-to-n8n/
 >
 > If you just want the mapping tables without the tool, they're written up here: https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html and the export/data gotchas in https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html and https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html
 >
@@ -86,7 +86,7 @@
 >
 > Full write-ups (no signup/paywall): mapping table https://tehygh-hue.github.io/pipedream-to-n8n/guides/pipedream-to-n8n-step-mapping.html · Free/Basic export https://tehygh-hue.github.io/pipedream-to-n8n/guides/export-pipedream-free-plan.html · Data Stores https://tehygh-hue.github.io/pipedream-to-n8n/guides/datastore-to-n8n-data-table.html
 >
-> I also turned this into a free in-browser tool (no upload — it parses the ZIP client-side): https://tehygh-hue.github.io/pipedream-to-n8n/ — full diagnosis + 1 workflow converted free; converting the whole batch is a paid Gumroad unlock ($9 for 1–10 workflows, $19 for 11–50, $29 unlimited). Disclosing because it's mine. Happy to answer anything about the export format in the comments.
+> I also turned this into a free in-browser tool (no upload — it parses the ZIP client-side): https://tehygh-hue.github.io/pipedream-to-n8n/ — full diagnosis + 1 workflow converted free; converting the whole batch is a paid unlock ($9 for 1–10 workflows, $19 for 11–50, $29 unlimited — checkout opening soon, waitlist: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1). Disclosing because it's mine. Happy to answer anything about the export format in the comments.
 
 **Posting notes:** r/n8n allows tool posts but check the subreddit's self-promotion rules on the day; keep the disclosure line and don't cross-post the same text to r/automation within 24h. Reply to comments without linking again.
 
@@ -124,7 +124,7 @@
 > - Node.js steps get a compatibility preamble in the n8n Code node (`steps.x.$return_value`, `$.export`, `$.flow.exit`, `$.respond`, `@pipedream/platform` axios, `process.env` → `$env`); Python/Go/Bash and npm imports are flagged instead of silently dropped.
 > - On Free/Basic plans the export button may fail because it writes to the project's File Store — the write-up covers the REST API fallback.
 >
-> Everything runs client-side: the ZIP is unpacked with DecompressionStream, there is no backend, no analytics, no network calls after load. Free: full diagnosis + 1 workflow converted. Paid (Gumroad, $9–$29): convert the whole project. The converter is honor-based (client-side unlock) since there is no server — worth knowing when you evaluate it.
+> Everything runs client-side: the ZIP is unpacked with DecompressionStream, there is no backend, no analytics, no network calls after load. Free: full diagnosis + 1 workflow converted. Paid ($9–$29, checkout opening soon — waitlist: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1): convert the whole project. The converter is honor-based (client-side unlock) since there is no server — worth knowing when you evaluate it.
 >
 > Limits, to be upfront: it was tested against synthetic exports built from Pipedream's published schema, not against an account's real exports; there is no live n8n instance behind the validator (structural checks only). Feedback on export shapes that break the parser is very welcome.
 

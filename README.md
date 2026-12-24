@@ -94,7 +94,6 @@ tests/n8n_validate.py      Strict structural n8n workflow validator
 tests/verify.py            Playwright end-to-end verification (234 checks incl. node smoke + guide SEO/link checks)
 tests/results.json         Last verification output
 VERIFICATION_LOG.md        Human-readable verification log
-GUMROAD_LISTING.md         $9 / $19 / $29 listing drafts + launch checklist
 COMMUNITY_DRAFTS.md        Value-first reply drafts for n8n forum / Reddit / HN / X — NOT posted
 ```
 
@@ -134,12 +133,12 @@ Latest result: **234/234 checks passed** (see `VERIFICATION_LOG.md`). Verified o
 ## Monetization (current state)
 
 - **Free:** full diagnosis report for every workflow + conversion of **1 workflow** + `CHECKLIST.md` / `REPORT.md` / import scripts.
-- **Full Batch Converter (published on Gumroad 2026-12-22):** $9 (1–10 workflows) `https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-1-10` / $19 (11–50 workflows) `https://tehygh2.gumroad.com/l/pipedream-to-n8n-batch-11-50` / $29 unlimited `https://tehygh2.gumroad.com/l/pipedream-to-n8n-unlimited` — unlocks conversion of all workflows in the same page. Unlock is **honor-based and client-side** (FNV-1a hash in `assets/engine.js`, `UNLOCK_HASH = 0xfaf1ede0`, code `PD2N8N-FULL-2026`); the code is in each product's Content, its receipt email message, and this page's pricing card links to all three listings.
+- **Full Batch Converter (checkout opening soon — waitlist: https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1):** $9 (1–10 workflows) / $19 (11–50 workflows) / $29 unlimited — unlocks conversion of all workflows in the same page. Waitlist is the public issue https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1: comment the tier you want and you'll be notified when checkout opens. Unlock is **honor-based and client-side** (FNV-1a hash in `assets/engine.js`, `UNLOCK_HASH = 0xfaf1ede0`, code `PD2N8N-FULL-2026`); the code will be in the purchase receipt and the page's pricing card links to the waitlist issue. Old store links removed 2026-12-25.
 - **n8n Cloud affiliate: applied 2026-12-22 via PartnerStack, application auto-declined the same day.** The site still links to the plain `https://n8n.io/cloud/` page with a disclosure sentence. A PartnerStack account exists (tehygh@gmail.com, business team "Pipedream to n8n Migration Kit"); the n8n GmbH program shows an "Apply again" option. Once an application is approved, replace the link and remove the "plain n8n page today" note in `index.html`. Terms: https://n8n.io/affiliates/ (30% for 12 months, PayPal payout, €100 minimum, paid-advertising restrictions).
 
 ## Pending launch steps (not done — need the user's go-ahead because they reach other people)
 
-1. ~~Publish the $9 / $19 / $29 Gumroad products with the unlock code in the receipt content; swap the CTA URL on the page.~~ Done 2026-12-22 (see above).
+1. ~~Publish the $9 / $19 / $29 paid products~~ — superseded 2026-12-25: old store links removed; pricing card and guides now point to the public waitlist issue https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1 until a new checkout is set up.
 2. ~~Apply for the n8n Cloud affiliate program~~ Submitted 2026-12-22 via PartnerStack — auto-declined same day; the cloud link stays plain (`https://n8n.io/cloud/`) until a re-application is approved.
 3. Post the free tool in the two n8n community threads from the scan (2026-10-12 `Moving off Pipedream Workflows…`, 2026-11-30 `Pipedream → n8n migration gotchas…`), Reddit r/n8n & r/automation, Show HN, X — **not posted by this task**; external posting in the user's name requires their consent. Ready-to-paste drafts: `COMMUNITY_DRAFTS.md`.
 4. Optional day-2 features: Data Store → CSV/SQLite converter (competitor gap), free/basic plan API-pull helper, non-n8n targets.
@@ -152,7 +151,7 @@ Three static pages under `guides/`, linked from the index "Migration guides" sec
 - `guides/datastore-to-n8n-data-table.html` — Data Store records & File Store files are never in the export; inventory → export → CSV → n8n Data Tables import → rewrite `this.dataStore.*` calls, plus a full checklist.
 - `guides/pipedream-to-n8n-step-mapping.html` — triggers, control flow, code shims, the 18 app action families + 3 core nodes mapped to n8n nodes and credentials; Python/Go/Bash and npm warning fixes.
 
-Each guide has its own `<title>`, meta description, canonical URL, Open Graph + Twitter meta, Article JSON-LD, the non-affiliation disclaimer, links to the free analyzer and the three live Gumroad tier buttons. `tests/verify.py` checks all of it (SEO tags, JSON-LD, internal links/anchors across index + guides, sitemap, robots) — 234/234 passing.
+Each guide has its own `<title>`, meta description, canonical URL, Open Graph + Twitter meta, Article JSON-LD, the non-affiliation disclaimer, links to the free analyzer and the paid-pack waitlist button. `tests/verify.py` checks all of it (SEO tags, JSON-LD, internal links/anchors across index + guides, sitemap, robots).
 
 Community drafts (n8n forum ×2, r/n8n, r/automation, Show HN, X) are in `COMMUNITY_DRAFTS.md` — **not posted**; posting in the user's name needs their explicit go-ahead.
 

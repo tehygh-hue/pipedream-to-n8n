@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T13:34:34.712740+00:00",
-  "total": 234,
-  "passed": 234,
+  "generated_at": "2026-12-24T15:07:28.127777+00:00",
+  "total": 230,
+  "passed": 230,
   "failed": 0,
   "failures": [],
   "results": [
@@ -541,17 +541,12 @@
       "detail": ""
     },
     {
-      "name": "page: gumroad link present (pipedream-to-n8n-batch-1-10)",
+      "name": "page: paid waitlist link present",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "page: gumroad link present (pipedream-to-n8n-batch-11-50)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "page: gumroad link present (pipedream-to-n8n-unlimited)",
+      "name": "page: no Gumroad links",
       "ok": true,
       "detail": ""
     },
@@ -976,17 +971,12 @@
       "detail": ""
     },
     {
-      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "name": "guide guides/export-pipedream-free-plan.html: waitlist link present",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-batch-11-50)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "guide guides/export-pipedream-free-plan.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "name": "guide guides/export-pipedream-free-plan.html: no Gumroad links",
       "ok": true,
       "detail": ""
     },
@@ -998,7 +988,7 @@
     {
       "name": "guide guides/export-pipedream-free-plan.html: substantial content",
       "ok": true,
-      "detail": "len=11211"
+      "detail": "len=11278"
     },
     {
       "name": "guide guides/datastore-to-n8n-data-table.html: HTTP 200",
@@ -1046,17 +1036,12 @@
       "detail": ""
     },
     {
-      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "name": "guide guides/datastore-to-n8n-data-table.html: waitlist link present",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-batch-11-50)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "guide guides/datastore-to-n8n-data-table.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "name": "guide guides/datastore-to-n8n-data-table.html: no Gumroad links",
       "ok": true,
       "detail": ""
     },
@@ -1068,7 +1053,7 @@
     {
       "name": "guide guides/datastore-to-n8n-data-table.html: substantial content",
       "ok": true,
-      "detail": "len=14993"
+      "detail": "len=15017"
     },
     {
       "name": "guide guides/pipedream-to-n8n-step-mapping.html: HTTP 200",
@@ -1116,17 +1101,12 @@
       "detail": ""
     },
     {
-      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-1-10)",
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: waitlist link present",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-batch-11-50)",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "guide guides/pipedream-to-n8n-step-mapping.html: gumroad link (pipedream-to-n8n-unlimited)",
+      "name": "guide guides/pipedream-to-n8n-step-mapping.html: no Gumroad links",
       "ok": true,
       "detail": ""
     },
@@ -1138,7 +1118,7 @@
     {
       "name": "guide guides/pipedream-to-n8n-step-mapping.html: substantial content",
       "ok": true,
-      "detail": "len=12769"
+      "detail": "len=12793"
     },
     {
       "name": "links: 0 broken local links/anchors across index + 3 guides (66 local links)",
